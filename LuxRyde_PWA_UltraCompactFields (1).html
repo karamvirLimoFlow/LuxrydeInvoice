@@ -1,0 +1,3547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxRyde Global - Elite Transportation Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            /* QuickBooks Intuit inspired theme */
+            --primary: #2CA01C;
+            --primary-dark: #108000;
+            --secondary: #0B4A7A;
+            --accent: #00A6A6;
+            --gold: #C9A24D;
+            --bg: #F5F6F8;
+            --card: #FFFFFF;
+            --border: #E4E6EA;
+            --text: #1F2937;
+            --muted: #6B7280;
+            --danger: #DC2626;
+            --warning: #F59E0B;
+            --success: #16A34A;
+            --shadow: 0 10px 25px rgba(0,0,0,.06);
+            --shadow2: 0 6px 14px rgba(0,0,0,.05);
+            --radius: 16px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .app {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: #ffffff;
+            border-right: 1px solid var(--border);
+            padding: 20px 16px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow: auto;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 10px 18px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 16px;
+        }
+
+        .logoMark {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #111827, #0B4A7A);
+            display: grid;
+            place-items: center;
+            color: var(--gold);
+            box-shadow: var(--shadow2);
+            font-weight: 800;
+        }
+
+        .brandTxt h1 {
+            font-size: 16px;
+            line-height: 1.2;
+            margin-bottom: 2px;
+            letter-spacing: .2px;
+        }
+        .brandTxt p {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .nav {
+            display: grid;
+            gap: 6px;
+            padding-top: 6px;
+        }
+
+        .nav button {
+            width: 100%;
+            border: 0;
+            background: transparent;
+            padding: 12px 12px;
+            border-radius: 12px;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text);
+            transition: .2s;
+        }
+        .nav button i { width: 18px; color: #64748B; }
+        .nav button:hover { background: #F0F7F1; }
+        .nav button.active { background: #EAF7E7; color: var(--primary-dark); }
+        .nav button.active i { color: var(--primary); }
+
+        .sidebarFooter {
+            position: absolute;
+            bottom: 18px;
+            left: 16px;
+            right: 16px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+        }
+
+        .miniRow {
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:12px;
+            font-size:12px;
+            color: var(--muted);
+            padding: 8px 8px 0;
+        }
+
+        .main {
+            flex: 1;
+            padding: 20px 22px 40px;
+        }
+
+        .topbar {
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap: 14px;
+            padding: 14px 14px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow2);
+            margin-bottom: 18px;
+        }
+
+        .topbar .left {
+            display:flex;
+            flex-direction:column;
+            gap: 3px;
+        }
+
+        .topbar h2 {
+            font-size: 18px;
+            letter-spacing: .2px;
+        }
+
+        .topbar .sub {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .topbar .right {
+            display:flex;
+            align-items:center;
+            gap: 10px;
+        }
+
+        .pill {
+            background: #F3F4F6;
+            border: 1px solid var(--border);
+            padding: 10px 12px;
+            border-radius: 999px;
+            font-weight: 600;
+            color: var(--text);
+            font-size: 12px;
+            display:flex;
+            gap: 8px;
+            align-items:center;
+        }
+
+        .btn {
+            border: 1px solid var(--border);
+            background: #fff;
+            padding: 10px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 12px;
+            display:flex;
+            align-items:center;
+            gap: 8px;
+            transition: .15s;
+        }
+        .btn:hover { transform: translateY(-1px); box-shadow: var(--shadow2); }
+        .btn.primary {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+        }
+        .btn.primary:hover { background: var(--primary-dark); }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            gap: 16px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow2);
+            padding: 16px;
+        }
+
+        .cardHeader {
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .cardHeader h3 { font-size: 14px; }
+        .cardHeader .hint { font-size: 12px; color: var(--muted); }
+
+        .kpis {
+            display:grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .kpi {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px;
+            box-shadow: var(--shadow2);
+        }
+        .kpi .label { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+        .kpi .val { font-size: 20px; font-weight: 800; letter-spacing:.2px; }
+        .kpi .trend { font-size: 12px; color: var(--muted); margin-top: 6px; }
+        .kpi-click{ cursor:pointer; transition: transform .12s ease, box-shadow .12s ease; }
+        .kpi-click:hover{ transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0,0,0,.10); }
+    
+        .split {
+            display:grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+        }
+        .table th, .table td {
+            border-bottom: 1px solid var(--border);
+            padding: 10px 8px;
+            font-size: 12px;
+            text-align: left;
+        }
+        .table th { color: var(--muted); font-weight: 800; background:#FAFAFB; }
+        .table tr:hover td { background: #F8FAFC; }
+
+        .badge {
+            display:inline-flex;
+            align-items:center;
+            gap:6px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+        .badge.ok { background:#EAF7E7; color: var(--primary-dark); border:1px solid #CBEAC5; }
+        .badge.due { background:#FFF7ED; color:#9A3412; border:1px solid #FED7AA; }
+        .badge.draft { background:#EFF6FF; color:#1D4ED8; border:1px solid #BFDBFE; }
+
+        .formRow { display:grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .field { display:flex; flex-direction:column; gap:6px; margin-top: 10px; }
+        .field label { font-size: 12px; color: var(--muted); font-weight: 800; }
+        .field input, .field select, .field textarea {
+            background:#fff;
+            border:1px solid var(--border);
+            padding:10px 10px;
+            border-radius: 12px;
+            outline: none;
+            font-size: 12px;
+        }
+        .field textarea { resize: vertical; min-height: 86px; }
+
+        .page { display:none; }
+        .page.active { display:block; }
+
+        .invoicePaper {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow2);
+            padding: 18px;
+        }
+
+        .invoiceTop {
+            display:flex;
+            justify-content:space-between;
+            gap: 12px;
+            align-items:flex-start;
+            border-bottom:1px solid var(--border);
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+        }
+
+        .invoiceTop .brandBlock h1{
+            font-size: 18px;
+            color: var(--gold);
+            letter-spacing: .2px;
+        }
+
+        .invoiceTop .brandBlock p{
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .invoiceMeta {
+            display:flex;
+            flex-direction:column;
+            gap: 6px;
+            align-items:flex-end;
+            font-size: 12px;
+        }
+
+        .invoiceMeta .metaRow{ display:flex; gap: 8px; }
+        .invoiceMeta .metaRow span:first-child{ color: var(--muted); font-weight: 800; }
+
+        .invoiceBlocks {
+            display:grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .box {
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 12px;
+            background:#fff;
+        }
+        .box h4 { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+        .box .line { font-size: 12px; display:flex; justify-content:space-between; padding: 4px 0; }
+
+        .totals {
+            margin-top: 12px;
+            display:flex;
+            justify-content:flex-end;
+        }
+        .totals .panel {
+            width: 320px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 12px;
+            background:#fff;
+        }
+        .totals .row {
+            display:flex;
+            justify-content:space-between;
+            font-size: 12px;
+            padding: 6px 0;
+        }
+        .totals .row strong { font-size: 13px; }
+        .totals .row.total {
+            border-top: 1px dashed var(--border);
+            margin-top: 8px;
+            padding-top: 10px;
+        }
+
+        .policy {
+            margin-top: 12px;
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.5;
+            border-top: 1px solid var(--border);
+            padding-top: 10px;
+        }
+
+        @media (max-width: 1100px){
+            .grid{ grid-template-columns: 1fr; }
+            .kpis{ grid-template-columns: 1fr 1fr; }
+            .sidebar{ position: fixed; left:-290px; transition:.2s; z-index: 9; }
+            .sidebar.open{ left:0; }
+        }
+
+        @media (max-width: 640px){
+            .kpis{ grid-template-columns: 1fr; }
+            .invoiceBlocks{ grid-template-columns: 1fr; }
+            .formRow{ grid-template-columns: 1fr; }
+        }
+
+        .btn.tiny{padding:6px 10px; font-size:12px; border-radius:10px;}
+        .btn.danger{background:var(--danger); color:#fff;}
+
+        #invoiceJobsSelect option[data-bill="UNINVOICED"]{ color: blue; }
+        #invoiceJobsSelect option[data-bill="DUE"]{ color: red; }
+        #invoiceJobsSelect option[data-bill="PAID"]{ color: green; }
+        #invoiceJobsSelect option[data-bill="MIXED"]{ color: purple; }
+
+        .badge.ok{ background:#d4ffd4; color:#0a8a0a; }
+        .badge.draft{ background:#e8f1ff; color:#245bff; }
+        .badge.due{ background:#ffe8e8; color:#d22; }
+        .badge{ font-size:16px; line-height:16px; padding:4px 6px; border-radius:8px; }
+
+        /* NEW: Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal.active {
+            display: flex;
+        }
+        .modalContent {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modalHeader {
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modalHeader h3 {
+            font-size: 16px;
+        }
+        .modalBody {
+            padding: 16px;
+        }
+        .modalFooter {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+        .closeBtn {
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            color: var(--muted);
+        }
+        .closeBtn:hover {
+            color: var(--text);
+        }
+
+        /* NEW: Charges Detail Table */
+        .chargesTable {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            font-size: 12px;
+        }
+        .chargesTable th {
+            background: #f8fafc;
+            padding: 8px;
+            text-align: left;
+            border: 1px solid var(--border);
+            color: var(--muted);
+        }
+        .chargesTable td {
+            padding: 8px;
+            border: 1px solid var(--border);
+        }
+        .chargesTable .total-row {
+            font-weight: bold;
+            background: #f0f7f1;
+        }
+
+        /* NEW: Action Buttons */
+        .actionButtons {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+        .actionButtons .btn {
+            flex: 1;
+            min-width: 120px;
+            justify-content: center;
+        }
+
+        /* NEW: Invoice Number Display */
+        .invoiceNumberDisplay {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary-dark);
+            background: #EAF7E7;
+            padding: 6px 12px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        /* NEW: Email Form */
+        .emailForm {
+            display: grid;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .emailForm .field {
+            margin-top: 0;
+        }
+    </style>
+
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2CA01C">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="LuxRyde Global">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+
+<style>
+/* =========================
+   Compact Entry Fields (invoice-app style)
+   - keeps existing layout/logic intact
+   ========================= */
+:root{
+  --field-h: 40px;
+  --field-pad-y: 8px;
+  --field-pad-x: 10px;
+  --field-font: 14px;
+  --field-radius: 10px;
+}
+input, select, textarea{
+  box-sizing: border-box;
+}
+input.compact-field, select.compact-field, textarea.compact-field{
+  height: var(--field-h);
+  padding: var(--field-pad-y) var(--field-pad-x);
+  font-size: var(--field-font);
+  border-radius: var(--field-radius);
+}
+input.compact-num{
+  max-width: 140px;
+}
+input.compact-small{
+  max-width: 110px;
+}
+input.compact-zip{
+  max-width: 140px;
+}
+input.compact-state{
+  max-width: 90px;
+  text-transform: uppercase;
+}
+textarea.compact-field{
+  min-height: 90px;
+  height: auto;
+}
+@media (max-width: 520px){
+  input.compact-num{ max-width: 130px; }
+  input.compact-small{ max-width: 100px; }
+}
+</style>
+
+<style>
+/* =========================
+   Compact Field Overrides (clean + uniform)
+   - Make entries smaller + consistent width
+   - State/Zip remain smaller
+   ========================= */
+:root{
+  --field-h: 36px;
+  --field-pad-y: 7px;
+  --field-pad-x: 10px;
+  --field-font: 13.5px;
+  --field-radius: 10px;
+  --field-max: 420px;  /* main field max width */
+}
+input.compact-field, select.compact-field, textarea.compact-field{
+  height: var(--field-h);
+  padding: var(--field-pad-y) var(--field-pad-x);
+  font-size: var(--field-font);
+  max-width: var(--field-max);
+  width: 100%;
+}
+textarea.compact-field{
+  min-height: 90px;
+  max-width: 720px;
+}
+/* Keep numeric boxes neat and smaller */
+input.compact-num{ max-width: 150px; }
+input.compact-small{ max-width: 120px; }
+
+/* Address-like fields should not sprawl too wide */
+input.compact-name{ max-width: 360px; }
+input.compact-city{ max-width: 240px; }
+
+/* Explicit smaller */
+input.compact-state{ max-width: 78px; }
+input.compact-zip{ max-width: 130px; }
+
+/* If forms use flex rows, prevent giant stretching */
+.form-row, .row, .grid, .formGrid{
+  gap: 10px;
+}
+</style>
+
+<style>
+/* =========================
+   Ultra-Compact Boxes (minimal visual width)
+   Goal: inputs should look "only as wide as needed" while still responsive.
+   This is a visual-only override; no logic changes.
+   ========================= */
+:root{
+  --field-h: 34px;
+  --field-pad-y: 6px;
+  --field-pad-x: 9px;
+  --field-font: 13px;
+  --field-radius: 10px;
+}
+
+/* Default: keep fields from stretching too wide */
+input.compact-field, select.compact-field, textarea.compact-field{
+  height: var(--field-h);
+  padding: var(--field-pad-y) var(--field-pad-x);
+  font-size: var(--field-font);
+  border-radius: var(--field-radius);
+  width: min(100%, 320px);
+  max-width: 320px;
+}
+
+/* Slightly longer for address-like fields */
+input.compact-field.compact-address{
+  width: min(100%, 420px);
+  max-width: 420px;
+}
+textarea.compact-field{
+  min-height: 88px;
+  width: min(100%, 560px);
+  max-width: 560px;
+}
+
+/* Short fields: truly small */
+input.compact-num{ width: 140px; max-width: 140px; }
+input.compact-small{ width: 110px; max-width: 110px; }
+input.compact-city{ width: 200px; max-width: 200px; }
+input.compact-name{ width: 280px; max-width: 280px; }
+input.compact-state{ width: 74px; max-width: 74px; }
+input.compact-zip{ width: 120px; max-width: 120px; }
+
+/* If parent layout uses flex, stop stretch */
+.form-row > *, .row > *, .grid > *, .formGrid > *{
+  flex: 0 0 auto !important;
+}
+.form-row, .row{
+  align-items: center;
+  gap: 10px;
+}
+
+/* Make labels+fields look cleaner */
+label{
+  font-size: 12.5px;
+}
+</style>
+</head>
+<body>
+<div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="logoMark">LR</div>
+            <div class="brandTxt">
+                <h1>LuxRyde Global</h1>
+                <p>Driven for Elites</p>
+            </div>
+        </div>
+        <div class="nav">
+            <button class="active" data-page="dashboard"><i class="fa-solid fa-chart-line"></i> Dashboard</button>
+            <button data-page="jobs"><i class="fa-solid fa-briefcase"></i> Jobs / Reservations</button>
+            <button data-page="clients"><i class="fa-solid fa-users"></i> Clients</button>
+            <button data-page="drivers"><i class="fa-solid fa-id-card"></i> Drivers</button>
+            <button data-page="invoices"><i class="fa-solid fa-file-invoice-dollar"></i> Invoices</button>
+            <button data-page="driverpay"><i class="fa-solid fa-hand-holding-dollar"></i> Driver Pay</button>
+            <button data-page="settings"><i class="fa-solid fa-gear"></i> Settings</button>
+        </div>
+        <div class="sidebarFooter">
+            <div class="miniRow">
+                <span>Status</span>
+                <span class="badge ok"><i class="fa-solid fa-check"></i> Live</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+        <div class="topbar">
+            <div class="left">
+                <h2 id="pageTitle">Dashboard</h2>
+                <div class="sub" id="pageSub">Overview of operations, jobs, invoices and performance</div>
+            </div>
+            <div class="right">
+                <div class="pill"><i class="fa-regular fa-calendar"></i> <span id="todayLabel"></span></div>
+                <button class="btn" id="toggleSidebar"><i class="fa-solid fa-bars"></i> Menu</button>
+                <button class="btn primary" id="quickAddJob"><i class="fa-solid fa-plus"></i> Add Job</button>
+            </div>
+        </div>
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="page-dashboard">
+            <div class="kpis">
+                <div class="kpi kpi-click" data-kpi="revenue">
+                    <div class="label">Total Revenue (MTD)</div>
+                    <div class="val" id="kpiRevenue">$0</div>
+                    <div class="trend" id="kpiRevenueTrend">Updated live</div>
+                </div>
+                <div class="kpi kpi-click" data-kpi="jobs">
+                    <div class="label">Jobs This Month</div>
+                    <div class="val" id="kpiJobs">0</div>
+                    <div class="trend">All statuses</div>
+                </div>
+                <div class="kpi kpi-click" data-kpi="due">
+                    <div class="label">Invoices Due</div>
+                    <div class="val" id="kpiDue">0</div>
+                    <div class="trend">Unpaid invoices</div>
+                </div>
+                <div class="kpi kpi-click" data-kpi="drivers">
+                    <div class="label">Drivers Active</div>
+                    <div class="val" id="kpiDrivers">0</div>
+                    <div class="trend">On roster</div>
+                </div>
+            </div>
+            <div style="height:14px"></div>
+            <div class="grid">
+                <div class="card">
+                    <div class="cardHeader">
+                        <h3>Monthly Revenue</h3>
+                        <div class="hint">Current year</div>
+                    </div>
+                    <canvas id="revChart" height="120"></canvas>
+                </div>
+                <div class="card">
+                    <div class="cardHeader">
+                        <h3>Recent Jobs</h3>
+                        <div class="hint">Last 7</div>
+                    </div>
+                    <table class="table">
+                        <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Client</th>
+                            <th>Route</th>
+                            <th>Status</th>
+                            <th></th>
+                        </tr>
+                        </thead>
+                        <tbody id="recentJobs"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+
+            <div style="height:14px"></div>
+            <div class="grid2">
+                <div class="card">
+                    <div class="cardHeader">
+                        <h3>Recent Invoices</h3>
+                        <div class="hint">Last 7</div>
+                    </div>
+                    <table class="table">
+                        <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Date</th>
+                            <th>Client</th>
+                            <th>Status</th>
+                            <th>Total</th>
+                            <th></th>
+                        </tr>
+                        </thead>
+                        <tbody id="recentInvoices"></tbody>
+                    </table>
+                </div>
+                <div class="card">
+                    <div class="cardHeader">
+                        <h3>Recent Clients</h3>
+                        <div class="hint">Last 7</div>
+                    </div>
+                    <table class="table">
+                        <thead>
+                        <tr>
+                            <th>Account</th>
+                            <th>Name</th>
+                            <th>Type</th>
+                            <th></th>
+                        </tr>
+                        </thead>
+                        <tbody id="recentClients"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        <!-- JOBS -->
+        <section class="page" id="page-jobs">
+            <div class="card">
+                <div class="cardHeader">
+                    <h3>Jobs / Reservations</h3>
+                    <div class="hint">Create, edit, and manage jobs</div>
+                </div>
+                <div class="formRow">
+                    <div class="field">
+                        <label>Load Client</label>
+                        <select id="jobClientSelect">
+                            <option value="">-- Select from Clients --</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Selected Role</label>
+                        <div id="jobClientRoleHint" style="font-size:12px;color:var(--muted);padding-top:6px;">No client selected.</div>
+                    </div>
+                </div>
+                <div class="formRow">
+                    <div class="field">
+                        <label>Client Name</label>
+                        <input id="jobClient" placeholder="Client / Company">
+                    </div>
+                    <div class="field">
+                        <label>Phone</label>
+                        <input id="jobPhone" placeholder="(xxx) xxx-xxxx">
+                    </div>
+                </div>
+                <div class="formRow">
+                    <div class="field">
+                        <label>Job Type</label>
+                        <select id="jobType">
+                            <option>Point-to-Point (Address)</option>
+                            <option>Point-to-Point (Hotel)</option>
+                            <option>Airport Pickup</option>
+                            <option>Airport Dropoff</option>
+                            <option>FBO Pickup</option>
+                            <option>FBO Dropoff</option>
+                            <option>As Directed</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Service Notes</label>
+                        <input id="jobServiceNotes" placeholder="Meet & greet, signage, special notes">
+                    </div>
+                </div>
+                <div class="formRow">
+                    <div class="field">
+                        <label>Pickup Type</label>
+                        <select id="pickupType">
+                            <option value="Address">Address</option>
+                            <option value="Hotel">Hotel</option>
+                            <option value="Airport">Airport</option>
+                            <option value="FBO">FBO</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Dropoff Type</label>
+                        <select id="dropType">
+                            <option value="Address">Address</option>
+                            <option value="Hotel">Hotel</option>
+                            <option value="Airport">Airport</option>
+                            <option value="FBO">FBO</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="formRow">
+                    <div class="field">
+                        <label>Pickup Location</label>
+                        <input id="jobPickup" placeholder="Pickup address / terminal / hotel / FBO">
+                    </div>
+                    <div class="field">
+                        <label>Dropoff Location</label>
+                        <input id="jobDrop" placeholder="Dropoff address / terminal / hotel / FBO">
+                    </div>
+                </div>
+                <div class="formRow">
+                    <div class="field">
+                        <label>Pickup City</label>
+                        <input id="jobPickupCity" placeholder="City">
+                    </div>
+                    <div class="field">
+                        <label>Pickup State</label>
+                        <select id="jobPickupState">
+                            <option value="">Select state</option>
+                            <option value="AL">AL</option><option value="AK">AK</option><option value="AZ">AZ</option><option value="AR">AR</option><option value="CA">CA</option>
+                            <option value="CO">CO</option><option value="CT">CT</option><option value="DE">DE</option><option value="FL">FL</option><option value="GA">GA</option>
+                            <option value="HI">HI</option><option value="ID">ID</option><option value="IL">IL</option><option value="IN">IN</option><option value="IA">IA</option>
+                            <option value="KS">KS</option><option value="KY">KY</option><option value="LA">LA</option><option value="ME">ME</option><option value="MD">MD</option>
+                            <option value="MA">MA</option><option value="MI">MI</option><option value="MN">MN</option><option value="MS">MS</option><option value="MO">MO</option>
+                            <option value="MT">MT</option><option value="NE">NE</option><option value="NV">NV</option><option value="NH">NH</option><option value="NJ">NJ</option>
+                            <option value="NM">NM</option><option value="NY">NY</option><option value="NC">NC</option><option value="ND">ND</option><option value="OH">OH</option>
+                            <option value="OK">OK</option><option value="OR">OR</option><option value="PA">PA</option><option value="RI">RI</option><option value="SC">SC</option>
+                            <option value="SD">SD</option><option value="TN">TN</option><option value="TX">TX</option><option value="UT">UT</option><option value="VT">VT</option>
+                            <option value="VA">VA</option><option value="WA">WA</option><option value="WV">WV</option><option value="WI">WI</option><option value="WY">WY</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="formRow">
+                    <div class="field">
+                        <label>Pickup Zip</label>
+                        <input id="jobPickupZip" placeholder="Zip / Postal Code">
+                    </div>
+                    <div class="field">
+                        <label>Dropoff City</label>
+                        <input id="jobDropCity" placeholder="City">
+                    </div>
+                </div>
+                <div class="formRow">
+                    <div class="field">
+                        <label>Dropoff State</label>
+                        <select id="jobDropState">
+                            <option value="">Select state</option>
+                            <option value="AL">AL</option><option value="AK">AK</option><option value="AZ">AZ</option><option value="AR">AR</option><option value="CA">CA</option>
+                            <option value="CO">CO</option><option value="CT">CT</option><option value="DE">DE</option><option value="FL">FL</option><option value="GA">GA</option>
+                            <option value="HI">HI</option><option value="ID">ID</option><option value="IL">IL</option><option value="IN">IN</option><option value="IA">IA</option>
+                            <option value="KS">KS</option><option value="KY">KY</option><option value="LA">LA</option><option value="ME">ME</option><option value="MD">MD</option>
+                            <option value="MA">MA</option><option value="MI">MI</option><option value="MN">MN</option><option value="MS">MS</option><option value="MO">MO</option>
+                            <option value="MT">MT</option><option value="NE">NE</option><option value="NV">NV</option><option value="NH">NH</option><option value="NJ">NJ</option>
+                            <option value="NM">NM</option><option value="NY">NY</option><option value="NC">NC</option><option value="ND">ND</option><option value="OH">OH</option>
+                            <option value="OK">OK</option><option value="OR">OR</option><option value="PA">PA</option><option value="RI">RI</option><option value="SC">SC</option>
+                            <option value="SD">SD</option><option value="TN">TN</option><option value="TX">TX</option><option value="UT">UT</option><option value="VT">VT</option>
+                            <option value="VA">VA</option><option value="WA">WA</option><option value="WV">WV</option><option value="WI">WI</option><option value="WY">WY</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Dropoff Zip</label>
+                        <input id="jobDropZip" placeholder="Zip / Postal Code">
+                    </div>
+                </div>
+                <div class="formRow">
+                    <div class="field">
+                        <label>Pickup Date</label>
+                        <input id="jobDate" type="date">
+                    </div>
+                    <div class="field">
+                        <label>Pickup Time</label>
+                        <input id="jobTime" type="time">
+                    </div>
+                </div>
+                <div class="formRow" id="garageRow" style="display:none;">
+                    <div class="field">
+                        <label>Garage Out</label>
+                        <input id="jobGarageOut" type="time">
+                    </div>
+                    <div class="field">
+                        <label>Garage In</label>
+                        <input id="jobGarageIn" type="time">
+                    </div>
+                </div>
+                <div class="formRow">
+                    <div class="field">
+                        <label>Vehicle</label>
+                        <input id="jobVehicle" placeholder="Escalade / S-Class / Sprinter">
+                    </div>
+                    <div class="field">
+                        <label>Driver</label>
+                        <input id="jobDriver" placeholder="Assign later or enter name">
+                    </div>
+                </div>
+                <div class="formRow">
+                    <div class="field">
+                        <label>Status</label>
+                        <select id="jobStatus">
+                            <option value="Booked">Booked</option>
+                            <option value="Assigned">Assigned</option>
+                            <option value="En Route">En Route</option>
+                            <option value="Done">Done</option>
+                            <option value="Canceled">Canceled</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Notes</label>
+                        <input id="jobNotes" placeholder="Flight #, pax count, bags, special requests">
+                    </div>
+                </div>
+                <div style="display:flex; gap:10px; margin-top:12px;">
+                    <button class="btn primary" id="btnAddJob"><i class="fa-solid fa-plus"></i> Add Job</button>
+                    <button class="btn" id="btnClearJob"><i class="fa-solid fa-eraser"></i> Clear</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="cardHeader">
+                    <h3>Jobs List</h3>
+                    <div class="hint">Click a row to edit</div>
+                </div>
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Client</th>
+                        <th>Pickup</th>
+                        <th>Dropoff</th>
+                        <th>Reservation #</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody id="jobsTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- CLIENTS -->
+        <section class="page" id="page-clients">
+            <div class="card">
+                <div class="cardHeader">
+                    <h3>Clients</h3>
+                    <div class="hint">Master accounts & individual clients</div>
+                </div>
+                <div class="formRow">
+                    <div class="field">
+                        <label>Client / Company</label>
+                        <input id="clientName" placeholder="Name">
+                    </div>
+                    <div class="field">
+                        <label>Account #</label>
+                        <div id="clientAccountNumber" style="font-size:12px;color:var(--primary-dark);padding-top:6px;font-weight:600;">Auto-generated on save</div>
+                    </div>
+                </div>
+                <div class="formRow">
+                    <div class="field">
+                        <label>Email</label>
+                        <input id="clientEmail" placeholder="email@domain.com">
+                    </div>
+                    <div class="field">
+                        <label>Phone</label>
+                        <input id="clientPhone" placeholder="(xxx) xxx-xxxx">
+                    </div>
+                </div>
+                <div class="formRow">
+                    <div class="field">
+                        <label>Type</label>
+                        <select id="clientType">
+                            <option value="Individual">Individual</option>
+                            <option value="Corporate">Corporate</option>
+                            <option value="Master Account">Master Account</option>
+                            <option value="Affiliate">Affiliate</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Billing Contact / Role</label>
+                        <input id="clientRole" placeholder="e.g. Travel Manager, Billing, Assistant">
+                    </div>
+                </div>
+                <div class="formRow">
+                    <div class="field">
+                        <label>Role Email</label>
+                        <input id="clientRoleEmail" placeholder="contact@company.com">
+                    </div>
+                    <div class="field">
+                        <label>Role Phone</label>
+                        <input id="clientRolePhone" placeholder="(xxx) xxx-xxxx">
+                    </div>
+                </div>
+                <div class="formRow">
+                    <div class="field">
+                        <label>Street Address</label>
+                        <input id="clientStreet" placeholder="Street">
+                    </div>
+                    <div class="field">
+                        <label>City</label>
+                        <input id="clientCity" placeholder="City">
+                    </div>
+                </div>
+                <div class="formRow">
+                    <div class="field">
+                        <label>State</label>
+                        <select id="clientState">
+                            <option value="">Select state</option>
+                            <option value="AL">AL</option><option value="AK">AK</option><option value="AZ">AZ</option><option value="AR">AR</option><option value="CA">CA</option>
+                            <option value="CO">CO</option><option value="CT">CT</option><option value="DE">DE</option><option value="FL">FL</option><option value="GA">GA</option>
+                            <option value="HI">HI</option><option value="ID">ID</option><option value="IL">IL</option><option value="IN">IN</option><option value="IA">IA</option>
+                            <option value="KS">KS</option><option value="KY">KY</option><option value="LA">LA</option><option value="ME">ME</option><option value="MD">MD</option>
+                            <option value="MA">MA</option><option value="MI">MI</option><option value="MN">MN</option><option value="MS">MS</option><option value="MO">MO</option>
+                            <option value="MT">MT</option><option value="NE">NE</option><option value="NV">NV</option><option value="NH">NH</option><option value="NJ">NJ</option>
+                            <option value="NM">NM</option><option value="NY">NY</option><option value="NC">NC</option><option value="ND">ND</option><option value="OH">OH</option>
+                            <option value="OK">OK</option><option value="OR">OR</option><option value="PA">PA</option><option value="RI">RI</option><option value="SC">SC</option>
+                            <option value="SD">SD</option><option value="TN">TN</option><option value="TX">TX</option><option value="UT">UT</option><option value="VT">VT</option>
+                            <option value="VA">VA</option><option value="WA">WA</option><option value="WV">WV</option><option value="WI">WI</option><option value="WY">WY</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Zip</label>
+                        <input id="clientZip" placeholder="Zip / Postal Code">
+                    </div>
+                </div>
+                <div style="display:flex; gap:10px; margin-top:12px;">
+                    <button class="btn primary" id="btnAddClient"><i class="fa-solid fa-user-plus"></i> Add Client</button>
+                    <button class="btn" id="btnClearClient"><i class="fa-solid fa-eraser"></i> Clear</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="cardHeader">
+                    <h3>Client List</h3>
+                    <div class="hint">Stored locally</div>
+                </div>
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th>Name / Account #</th>
+                        <th>Type</th>
+                        <th>Role</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody id="clientsTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- DRIVERS -->
+        <section class="page" id="page-drivers">
+            <div class="card">
+                <div class="cardHeader">
+                    <h3>Drivers</h3>
+                    <div class="hint">Add drivers and assign to jobs</div>
+                </div>
+                <div class="formRow">
+                    <div class="field">
+                        <label>Driver Name</label>
+                        <input id="driverName" placeholder="Name">
+                    </div>
+                    <div class="field">
+                        <label>Driver #</label>
+                        <div id="driverNumberDisplay" style="font-size:12px;color:var(--primary-dark);padding-top:6px;font-weight:600;">Auto-generated on save</div>
+                    </div>
+                </div>
+                <div class="formRow">
+                    <div class="field">
+                        <label>Phone</label>
+                        <input id="driverPhone" placeholder="(xxx) xxx-xxxx">
+                    </div>
+                    <div class="field">
+                        <label>Email</label>
+                        <input id="driverEmail" placeholder="email@domain.com">
+                    </div>
+                </div>
+                <div class="formRow">
+                    <div class="field">
+                        <label>Commission / Pay %</label>
+                        <input id="driverPayPct" placeholder="e.g., 50">
+                    </div>
+                </div>
+                <div style="display:flex; gap:10px; margin-top:12px;">
+                    <button class="btn primary" id="btnAddDriver"><i class="fa-solid fa-id-card"></i> Add Driver</button>
+                    <button class="btn" id="btnClearDriver"><i class="fa-solid fa-eraser"></i> Clear</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="cardHeader">
+                    <h3>Driver List</h3>
+                    <div class="hint">Stored locally</div>
+                </div>
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th>Name / Driver #</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Pay %</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody id="driversTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- INVOICES -->
+        <section class="page" id="page-invoices">
+            <div class="card">
+                <div class="cardHeader">
+                    <h3>Invoices</h3>
+                    <div class="hint">Create invoices from existing jobs</div>
+                </div>
+                <div class="formRow">
+                    <div class="field">
+                        <label>Invoice Number</label>
+                        <div id="invoiceNumberDisplay" class="invoiceNumberDisplay">INV-${String(COUNTERS.invoice).padStart(4, '0')}</div>
+                    </div>
+                    <div class="field">
+                        <label>Invoice Date</label>
+                        <input id="invoiceDate" type="date" value="${new Date().toISOString().split('T')[0]}">
+                    </div>
+                </div>
+                <div class="formRow">
+                    <div class="field">
+                        <label>Select Job(s)</label>
+                        <select id="invoiceJobsSelect" multiple style="height:120px;"></select>
+                    </div>
+                    <div class="field">
+                        <label>Bill To (Client)</label>
+                        <select id="invoiceClient"></select>
+                    </div>
+                </div>
+                <div class="split">
+                    <div class="card" style="box-shadow:none; border:1px dashed var(--border);">
+                        <h3 style="font-size:13px;margin-bottom:6px;">Billing Inputs</h3>
+                        <div class="field">
+                            <label>Flat / Base</label>
+                            <input id="billFlat" type="number" placeholder="0">
+                        </div>
+                        <div class="formRow">
+                            <div class="field">
+                                <label>Hourly Rate</label>
+                                <input id="billHourlyRate" type="number" placeholder="0">
+                            </div>
+                            <div class="field">
+                                <label>Hours</label>
+                                <input id="billHourlyHours" type="number" placeholder="0">
+                            </div>
+                        </div>
+                        <div class="formRow">
+                            <div class="field">
+                                <label>Waiting Rate</label>
+                                <input id="billWaitRate" type="number" placeholder="0">
+                            </div>
+                            <div class="field">
+                                <label>Hours</label>
+                                <input id="billWaitHours" type="number" placeholder="0">
+                            </div>
+                        </div>
+                        <div class="formRow">
+                            <div class="field">
+                                <label>Tolls</label>
+                                <input id="billTolls" type="number" placeholder="0">
+                            </div>
+                            <div class="field">
+                                <label>Parking</label>
+                                <input id="billParking" type="number" placeholder="0">
+                            </div>
+                        </div>
+                        <div class="formRow">
+                            <div class="field">
+                                <label>Extra</label>
+                                <input id="billExtra" type="number" placeholder="0">
+                            </div>
+                            <div class="field">
+                                <label>Fuel %</label>
+                                <input id="billFuelPct" type="number" placeholder="0">
+                            </div>
+                        </div>
+                        <div class="formRow">
+                            <div class="field">
+                                <label>Discount Type</label>
+                                <select id="billDiscountType">
+                                    <option value="">None</option>
+                                    <option>Affiliate</option>
+                                    <option>New Account</option>
+                                    <option>Courtesy</option>
+                                    <option>Corporate</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label>Discount %</label>
+                                <input id="billDiscount" type="number" placeholder="0">
+                            </div>
+                        </div>
+                        <div class="formRow">
+                            <div class="field">
+                                <label>Gratuity %</label>
+                                <input id="billGratuityPct" type="number" placeholder="0">
+                            </div>
+                            <div class="field">
+                                <label>STC %</label>
+                                <input id="billStcPct" type="number" placeholder="0">
+                            </div>
+                        </div>
+                        <div style="display:flex; gap:10px; margin-top:10px;">
+                            <button class="btn primary" id="btnPreviewInvoice"><i class="fa-solid fa-eye"></i> Preview Invoice</button>
+                            <button class="btn" id="btnClearInvoice"><i class="fa-solid fa-eraser"></i> Clear</button>
+                        </div>
+                    </div>
+                    <div class="invoicePaper" id="invoicePreviewWrap">
+                        <div class="invoiceTop">
+                            <div class="brandBlock">
+                                <h1 id="bizNamePrev">LuxRyde Global</h1>
+                                <p id="bizTaglinePrev">Driven for Elites</p>
+                                <p style="margin-top:8px;" id="bizMetaPrev">
+                                    <span id="bizAddrPrev">Elite Transportation Management</span><br>
+                                    Phone: <span id="bizPhonePrev">(000) 000-0000</span><br>
+                                    Email: <span id="bizEmailPrev">billing@luxryde.com</span>
+                                </p>
+                            </div>
+                            <div class="invoiceMeta">
+                                <div class="metaRow"><span>Invoice #</span><span id="invNum">INV-${String(COUNTERS.invoice).padStart(4, '0')}</span></div>
+                                <div class="metaRow"><span>Date</span><span id="invDate">${new Date().toLocaleDateString()}</span></div>
+                                <div class="metaRow"><span>Status</span><span class="badge draft" id="invStatus">Draft</span></div>
+                            </div>
+                        </div>
+                        <div class="invoiceBlocks">
+                            <div class="box">
+                                <h4>Bill To</h4>
+                                <div class="line"><span id="prevClientName">—</span><span id="prevClientType">—</span></div>
+                                <div class="line"><span id="prevClientPhone">—</span><span id="prevClientEmail">—</span></div>
+                                <div class="line" style="justify-content:flex-start;"><span id="prevClientAddr">—</span></div>
+                            </div>
+                            <div class="box">
+                                <h4>Trip Details</h4>
+                                <div class="line"><span>Pickup</span><span id="prevPickup">—</span></div>
+                                <div class="line"><span>Dropoff</span><span id="prevDrop">—</span></div>
+                                <div class="line"><span>Pickup Date/Time</span><span id="prevPickupDT">—</span></div>
+                                <div class="line"><span>Driver</span><span id="prevDriver">—</span></div>
+                                <div class="line"><span>Vehicle</span><span id="prevVehicle">—</span></div>
+                            </div>
+                        </div>
+                        <div class="totals">
+                            <div class="panel">
+                                <div class="row"><span>Total (No STC)</span><span id="prevTotalNoStc">$0.00</span></div>
+                                <div class="row"><span>STC Amount</span><span id="prevStcAmt">$0.00</span></div>
+                                <div class="row total"><strong>Total Due (With STC)</strong><strong id="prevTotalDue">$0.00</strong></div>
+                            </div>
+                        </div>
+                        <div class="policy">
+                            Company Policy: Cleaning Fee $200 • Damage charges based on assessment • No Smoking in vehicle •
+                            Smoking Fee $500 • Late Cancellation / No Show is 75% of base job + associated tolls/parking if applicable.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="cardHeader">
+                    <h3>Invoice List</h3>
+                    <div class="hint">Stored locally • Edit supported</div>
+                </div>
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th>Invoice #</th>
+                        <th>Client</th>
+                        <th>Date</th>
+                        <th>Jobs</th>
+                        <th>Total Due</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody id="invoicesTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- DRIVER PAY -->
+        <section class="page" id="page-driverpay">
+            <div class="card">
+                <div class="cardHeader">
+                    <h3>Driver Pay</h3>
+                    <div class="hint">Select completed jobs and pay drivers</div>
+                </div>
+                <div class="formRow">
+                    <div class="field">
+                        <label>Select Job</label>
+                        <select id="dpJobSelect"></select>
+                    </div>
+                    <div class="field">
+                        <label>Select Driver</label>
+                        <select id="dpDriverSelect"></select>
+                    </div>
+                </div>
+                <div class="formRow">
+                    <div class="field">
+                        <label>Job Total</label>
+                        <input id="dpJobTotal" type="number" placeholder="0">
+                    </div>
+                    <div class="field">
+                        <label>Driver Pay Amount</label>
+                        <input id="dpPayAmount" type="number" placeholder="0">
+                    </div>
+                </div>
+                <div style="display:flex; gap:10px; margin-top:12px;">
+                    <button class="btn primary" id="btnPayDriver"><i class="fa-solid fa-circle-dollar-to-slot"></i> Pay Driver</button>
+                    <button class="btn" id="btnClearPay"><i class="fa-solid fa-eraser"></i> Clear</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="cardHeader">
+                    <h3>Payments</h3>
+                    <div class="hint">History</div>
+                </div>
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Driver</th>
+                        <th>Job</th>
+                        <th>Amount</th>
+                    </tr>
+                    </thead>
+                    <tbody id="driverPayTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="page" id="page-settings">
+            <div class="card">
+                <div class="cardHeader">
+                    <h3>Settings</h3>
+                    <div class="hint">Theme, tax, export, backup/restore</div>
+                </div>
+                <div class="formRow">
+                    <div class="field">
+                        <label>Default STC %</label>
+                        <input id="setDefaultStc" type="number" placeholder="0">
+                    </div>
+                    <div class="field">
+                        <label>Tax %</label>
+                        <input id="setTax" type="number" placeholder="0">
+                    </div>
+                </div>
+                <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;">
+                    <button class="btn" id="btnExport"><i class="fa-solid fa-file-export"></i> Export Data</button>
+                    <button class="btn" id="btnImport"><i class="fa-solid fa-file-import"></i> Import Data</button>
+                    <button class="btn danger" id="btnReset"><i class="fa-solid fa-trash"></i> Reset</button>
+                </div>
+                <p style="margin-top:10px; font-size:12px; color:var(--muted);">
+                    Note: Data is stored in your browser (localStorage). Export regularly for backup.
+                </p>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- NEW: Invoice Preview Modal -->
+<div class="modal" id="invoicePreviewModal">
+    <div class="modalContent">
+        <div class="modalHeader">
+            <h3>Invoice Preview & Actions</h3>
+            <button class="closeBtn" id="closePreviewModal">&times;</button>
+        </div>
+        <div class="modalBody">
+            <div id="modalInvoiceContent">
+                <!-- Invoice content will be loaded here -->
+            </div>
+            
+            <div class="actionButtons" id="modalActionButtons">
+                <!-- Action buttons will be loaded here -->
+            </div>
+            
+            <!-- Email Form (initially hidden) -->
+            <div id="emailFormContainer" style="display: none;">
+                <h4 style="margin-top: 16px;">Send Invoice via Email</h4>
+                <div class="emailForm">
+                    <div class="field">
+                        <label>To Email</label>
+                        <input type="email" id="emailTo" placeholder="recipient@example.com">
+                    </div>
+                    <div class="field">
+                        <label>Subject</label>
+                        <input type="text" id="emailSubject" placeholder="Invoice from LuxRyde Global">
+                    </div>
+                    <div class="field">
+                        <label>Message</label>
+                        <textarea id="emailBody" rows="4" placeholder="Dear [Client Name],&#10;&#10;Please find attached your invoice for recent transportation services.&#10;&#10;Thank you for choosing LuxRyde Global."></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modalFooter">
+            <button class="btn" id="btnCloseModal">Close</button>
+            <button class="btn primary" id="btnSendEmail" style="display: none;">Send Email</button>
+            <button class="btn primary" id="btnFinalizeInvoice">Finalize Invoice</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// =========================
+// CORE VARIABLES AND HELPERS
+// =========================
+const LS_KEYS = {
+    jobs: 'luxryde_jobs',
+    clients: 'luxryde_clients',
+    drivers: 'luxryde_drivers',
+    invoices: 'luxryde_invoices',
+    driverPay: 'luxryde_driver_pay',
+    settings: 'luxryde_settings',
+    counters: 'luxryde_counters'
+};
+
+let JOBS = [];
+let CLIENTS = [];
+let DRIVERS = [];
+let INVOICES = [];
+let DRIVER_PAYS = [];
+let SETTINGS = { defaultStc: 0, tax: 0 };
+let COUNTERS = { client: 2011, job: 10268, driver: 1011, invoice: 1001 };
+
+let editingJobId = null;
+let editingClientId = null;
+let editingDriverId = null;
+let editingInvoiceId = null;
+let currentInvoiceData = null;
+
+const $ = id => document.getElementById(id);
+const uid = () => 'id_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+const money = n => `$${parseFloat(n || 0).toFixed(2)}`;
+const num = v => {
+    const x = parseFloat(v);
+    return isNaN(x) ? 0 : x;
+};
+const escapeHtml = s => String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m]));
+
+// =========================
+// LOCALSTORAGE FUNCTIONS
+// =========================
+function loadAll() {
+    try { JOBS = JSON.parse(localStorage.getItem(LS_KEYS.jobs) || '[]'); } catch { JOBS = []; }
+    try { CLIENTS = JSON.parse(localStorage.getItem(LS_KEYS.clients) || '[]'); } catch { CLIENTS = []; }
+    try { DRIVERS = JSON.parse(localStorage.getItem(LS_KEYS.drivers) || '[]'); } catch { DRIVERS = []; }
+    try { INVOICES = JSON.parse(localStorage.getItem(LS_KEYS.invoices) || '[]'); } catch { INVOICES = []; }
+    try { DRIVER_PAYS = JSON.parse(localStorage.getItem(LS_KEYS.driverPay) || '[]'); } catch { DRIVER_PAYS = []; }
+    try { SETTINGS = JSON.parse(localStorage.getItem(LS_KEYS.settings) || '{}'); } catch { SETTINGS = {}; }
+    try { COUNTERS = JSON.parse(localStorage.getItem(LS_KEYS.counters) || '{"client": 2011, "job": 10268, "driver": 1011, "invoice": 1001}'); } catch { COUNTERS = { client: 2011, job: 10268, driver: 1011, invoice: 1001 }; }
+}
+
+function saveAll() {
+    localStorage.setItem(LS_KEYS.jobs, JSON.stringify(JOBS));
+    localStorage.setItem(LS_KEYS.clients, JSON.stringify(CLIENTS));
+    localStorage.setItem(LS_KEYS.drivers, JSON.stringify(DRIVERS));
+    localStorage.setItem(LS_KEYS.invoices, JSON.stringify(INVOICES));
+    localStorage.setItem(LS_KEYS.driverPay, JSON.stringify(DRIVER_PAYS));
+    localStorage.setItem(LS_KEYS.settings, JSON.stringify(SETTINGS));
+    localStorage.setItem(LS_KEYS.counters, JSON.stringify(COUNTERS));
+}
+
+// =========================
+// NUMBER GENERATORS
+// =========================
+function getNextClientNumber() {
+    const nextNum = COUNTERS.client++;
+    saveAll();
+    return `LG-MA-${nextNum}`;
+}
+
+function getNextJobNumber() {
+    const nextNum = COUNTERS.job++;
+    saveAll();
+    return `LG-${nextNum}`;
+}
+
+function getNextDriverNumber() {
+    const nextNum = COUNTERS.driver++;
+    saveAll();
+    return `DR-${nextNum}`;
+}
+
+function getNextInvoiceNumber() {
+    const nextNum = COUNTERS.invoice++;
+    saveAll();
+    return nextNum;
+}
+
+function getFormattedInvoiceNumber() {
+    return `INV-${String(COUNTERS.invoice).padStart(4, '0')}`;
+}
+
+// =========================
+// INVOICE CALCULATION FUNCTIONS (FIXED)
+// =========================
+function computeBaseCharges() {
+    const flat = num($('billFlat').value);
+    const hourly = num($('billHourlyRate').value) * num($('billHourlyHours').value);
+    const waiting = num($('billWaitRate').value) * num($('billWaitHours').value);
+    
+    return { flat, hourly, waiting, total: flat + hourly + waiting };
+}
+
+function computeAddOnCharges() {
+    const tolls = num($('billTolls').value);
+    const parking = num($('billParking').value);
+    const extra = num($('billExtra').value);
+    
+    return { tolls, parking, extra, total: tolls + parking + extra };
+}
+
+function computePercentageCharges(baseTotal) {
+    const fuelPct = num($('billFuelPct').value);
+    const gratuityPct = num($('billGratuityPct').value);
+    const discountPct = num($('billDiscount').value);
+    const stcPct = num($('billStcPct').value);
+    
+    const fuel = baseTotal * (fuelPct / 100);
+    const gratuity = baseTotal * (gratuityPct / 100);
+    const discount = baseTotal * (discountPct / 100);
+    
+    return { fuel, gratuity, discount, fuelPct, gratuityPct, discountPct, stcPct };
+}
+
+function computeInvoiceTotals() {
+    // Base charges (flat, hourly, waiting)
+    const base = computeBaseCharges();
+    
+    // Add-on charges (tolls, parking, extra)
+    const addOns = computeAddOnCharges();
+    
+    // Percentage-based charges (only apply to base charges)
+    const percentages = computePercentageCharges(base.total);
+    
+    // Calculate subtotal
+    const subtotal = base.total + addOns.total + percentages.fuel + percentages.gratuity - percentages.discount;
+    
+    // STC applies to the entire subtotal
+    const stc = subtotal * (percentages.stcPct / 100);
+    const total = subtotal + stc;
+    
+    return { 
+        base, 
+        addOns, 
+        percentages,
+        subtotal, 
+        stc, 
+        total,
+        subtotalNoStc: subtotal
+    };
+}
+
+// =========================
+// INVOICE PREVIEW MODAL
+// =========================
+function showInvoicePreview(invoiceData) {
+    currentInvoiceData = invoiceData;
+    
+    const client = CLIENTS.find(c => c.id === invoiceData.clientId) || {};
+    const totals = computeInvoiceTotals();
+    const invoiceNumber = editingInvoiceId ? (currentInvoiceData?.invoiceNumber || getFormattedInvoiceNumber()) : getFormattedInvoiceNumber();
+    
+    // Build detailed charges table
+    const charges = [
+        { description: 'Flat / Base Charge', amount: totals.base.flat },
+        { description: 'Hourly Service', amount: totals.base.hourly },
+        { description: 'Waiting Time', amount: totals.base.waiting },
+        { description: 'Tolls', amount: totals.addOns.tolls },
+        { description: 'Parking', amount: totals.addOns.parking },
+        { description: 'Extra Charges', amount: totals.addOns.extra },
+        totals.percentages.fuel > 0 ? { description: `Fuel Surcharge (${totals.percentages.fuelPct}%)`, amount: totals.percentages.fuel } : null,
+        totals.percentages.gratuity > 0 ? { description: `Gratuity (${totals.percentages.gratuityPct}%)`, amount: totals.percentages.gratuity } : null,
+        totals.percentages.discount > 0 ? { description: `Discount (${totals.percentages.discountPct}%)`, amount: -totals.percentages.discount } : null
+    ].filter(charge => charge && charge.amount !== 0);
+    
+    // Load modal content
+    $('modalInvoiceContent').innerHTML = `
+        <div class="invoicePaper">
+            <div class="invoiceTop">
+                <div class="brandBlock">
+                    <h1>LuxRyde Global</h1>
+                    <p>Driven for Elites</p>
+                    <p style="margin-top:8px;">
+                        Elite Transportation Management<br>
+                        Phone: (000) 000-0000<br>
+                        Email: billing@luxryde.com
+                    </p>
+                </div>
+                <div class="invoiceMeta">
+                    <div class="metaRow"><span>Invoice #</span><span>${invoiceNumber}</span></div>
+                    <div class="metaRow"><span>Date</span><span>${new Date($('invoiceDate').value).toLocaleDateString()}</span></div>
+                    <div class="metaRow"><span>Status</span><span class="badge draft">Draft</span></div>
+                </div>
+            </div>
+            
+            <div class="invoiceBlocks">
+                <div class="box">
+                    <h4>Bill To</h4>
+                    <div class="line"><span>${client.name || '—'}</span><span>${client.type || '—'}</span></div>
+                    <div class="line"><span>${client.phone || '—'}</span><span>${client.email || '—'}</span></div>
+                    <div class="line" style="justify-content:flex-start;">
+                        <span>${[client.street, client.city, client.state, client.zip].filter(Boolean).join(', ') || '—'}</span>
+                    </div>
+                </div>
+                <div class="box">
+                    <h4>Trip Details</h4>
+                    ${invoiceData.jobIds.map(jobId => {
+                        const job = JOBS.find(j => j.id === jobId);
+                        return job ? `
+                            <div class="line"><span>Job #</span><span>${job.jobNumber || '—'}</span></div>
+                            <div class="line"><span>Pickup</span><span>${job.pickup || '—'}</span></div>
+                            <div class="line"><span>Dropoff</span><span>${job.drop || '—'}</span></div>
+                            <div class="line"><span>Date/Time</span><span>${job.pickupDate || '—'} ${job.pickupTime || ''}</span></div>
+                            <div class="line"><span>Vehicle</span><span>${job.vehicle || '—'}</span></div>
+                            <hr style="margin: 6px 0; border-color: var(--border);">
+                        ` : '';
+                    }).join('')}
+                </div>
+            </div>
+            
+            <h4 style="margin-top: 16px; font-size: 13px;">Detailed Charges</h4>
+            <table class="chargesTable">
+                <thead>
+                    <tr>
+                        <th>Description</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${charges.map(charge => `
+                        <tr>
+                            <td>${charge.description}</td>
+                            <td>${money(charge.amount)}</td>
+                        </tr>
+                    `).join('')}
+                    <tr class="total-row">
+                        <td><strong>Subtotal</strong></td>
+                        <td><strong>${money(totals.subtotalNoStc)}</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Sales Tax & City (STC) ${totals.percentages.stcPct}%</td>
+                        <td>${money(totals.stc)}</td>
+                    </tr>
+                    <tr class="total-row">
+                        <td><strong>Total Due</strong></td>
+                        <td><strong>${money(totals.total)}</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="policy">
+                Company Policy: Cleaning Fee $200 • Damage charges based on assessment • No Smoking in vehicle •
+                Smoking Fee $500 • Late Cancellation / No Show is 75% of base job + associated tolls/parking if applicable.
+            </div>
+        </div>
+    `;
+    
+    // Load action buttons
+    $('modalActionButtons').innerHTML = `
+        <button class="btn" id="btnPrintInvoice"><i class="fa-solid fa-print"></i> Print</button>
+        <button class="btn" id="btnDownloadPDF"><i class="fa-solid fa-file-pdf"></i> Download PDF</button>
+        <button class="btn" id="btnSendEmailBtn"><i class="fa-solid fa-envelope"></i> Email Invoice</button>
+        <button class="btn" id="btnViewDetails"><i class="fa-solid fa-eye"></i> View Details</button>
+    `;
+    
+    // Show modal
+    $('invoicePreviewModal').classList.add('active');
+}
+
+// Modal event handlers
+$('closePreviewModal').addEventListener('click', () => {
+    $('invoicePreviewModal').classList.remove('active');
+    $('emailFormContainer').style.display = 'none';
+    $('btnSendEmail').style.display = 'none';
+    $('btnFinalizeInvoice').style.display = 'block';
+});
+
+$('btnCloseModal').addEventListener('click', () => {
+    $('invoicePreviewModal').classList.remove('active');
+    $('emailFormContainer').style.display = 'none';
+    $('btnSendEmail').style.display = 'none';
+    $('btnFinalizeInvoice').style.display = 'block';
+});
+
+// Action button handlers
+document.addEventListener('click', function(e) {
+    if (e.target.id === 'btnPrintInvoice' || e.target.closest('#btnPrintInvoice')) {
+        printInvoice();
+    }
+    if (e.target.id === 'btnDownloadPDF' || e.target.closest('#btnDownloadPDF')) {
+        downloadPDF();
+    }
+    if (e.target.id === 'btnSendEmailBtn' || e.target.closest('#btnSendEmailBtn')) {
+        showEmailForm();
+    }
+    if (e.target.id === 'btnViewDetails' || e.target.closest('#btnViewDetails')) {
+        // Already viewing details in the modal
+        alert('Currently viewing invoice details. Use Print or PDF for a permanent copy.');
+    }
+});
+
+function printInvoice() {
+    const printContent = $('modalInvoiceContent').innerHTML;
+    const originalContent = document.body.innerHTML;
+    
+    document.body.innerHTML = printContent;
+    window.print();
+    document.body.innerHTML = originalContent;
+    location.reload(); // Reload to restore original state
+}
+
+async function downloadPDF() {
+    try {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        
+        // Get invoice data
+        const client = CLIENTS.find(c => c.id === currentInvoiceData.clientId) || {};
+        const invoiceNumber = editingInvoiceId ? (currentInvoiceData?.invoiceNumber || getFormattedInvoiceNumber()) : getFormattedInvoiceNumber();
+        const invoiceDate = new Date($('invoiceDate').value).toLocaleDateString();
+        const totals = computeInvoiceTotals();
+        
+        // Add content to PDF
+        doc.setFontSize(20);
+        doc.text('LuxRyde Global', 20, 20);
+        doc.setFontSize(12);
+        doc.text('Driven for Elites', 20, 28);
+        doc.text('Elite Transportation Management', 20, 36);
+        doc.text('Phone: (000) 000-0000 | Email: billing@luxryde.com', 20, 44);
+        
+        // Invoice header
+        doc.setFontSize(16);
+        doc.text('INVOICE', 150, 20);
+        doc.setFontSize(10);
+        doc.text(`Invoice #: ${invoiceNumber}`, 150, 28);
+        doc.text(`Date: ${invoiceDate}`, 150, 34);
+        doc.text('Status: Draft', 150, 40);
+        
+        // Client info
+        doc.setFontSize(12);
+        doc.text('Bill To:', 20, 60);
+        doc.setFontSize(10);
+        doc.text(`${client.name || '—'}`, 20, 68);
+        doc.text(`${client.type || '—'}`, 20, 74);
+        doc.text(`${client.phone || '—'}`, 20, 80);
+        doc.text(`${client.email || '—'}`, 20, 86);
+        doc.text(`${[client.street, client.city, client.state, client.zip].filter(Boolean).join(', ') || '—'}`, 20, 92);
+        
+        // Job details
+        let yPos = 110;
+        doc.setFontSize(12);
+        doc.text('Trip Details:', 20, yPos);
+        yPos += 8;
+        
+        currentInvoiceData.jobIds.forEach(jobId => {
+            const job = JOBS.find(j => j.id === jobId);
+            if (job) {
+                doc.setFontSize(10);
+                doc.text(`Job #: ${job.jobNumber || '—'}`, 20, yPos);
+                yPos += 6;
+                doc.text(`Pickup: ${job.pickup || '—'}`, 20, yPos);
+                yPos += 6;
+                doc.text(`Dropoff: ${job.drop || '—'}`, 20, yPos);
+                yPos += 6;
+                doc.text(`Date/Time: ${job.pickupDate || '—'} ${job.pickupTime || ''}`, 20, yPos);
+                yPos += 6;
+                doc.text(`Vehicle: ${job.vehicle || '—'}`, 20, yPos);
+                yPos += 10;
+            }
+        });
+        
+        // Charges table
+        yPos = Math.max(yPos, 140);
+        const charges = [
+            { description: 'Flat / Base Charge', amount: totals.base.flat },
+            { description: 'Hourly Service', amount: totals.base.hourly },
+            { description: 'Waiting Time', amount: totals.base.waiting },
+            { description: 'Tolls', amount: totals.addOns.tolls },
+            { description: 'Parking', amount: totals.addOns.parking },
+            { description: 'Extra Charges', amount: totals.addOns.extra },
+            totals.percentages.fuel > 0 ? { description: `Fuel Surcharge (${totals.percentages.fuelPct}%)`, amount: totals.percentages.fuel } : null,
+            totals.percentages.gratuity > 0 ? { description: `Gratuity (${totals.percentages.gratuityPct}%)`, amount: totals.percentages.gratuity } : null,
+            totals.percentages.discount > 0 ? { description: `Discount (${totals.percentages.discountPct}%)`, amount: -totals.percentages.discount } : null
+        ].filter(charge => charge && charge.amount !== 0);
+        
+        // Table headers
+        doc.setFontSize(11);
+        doc.text('Description', 20, yPos);
+        doc.text('Amount', 180, yPos, { align: 'right' });
+        yPos += 8;
+        doc.line(20, yPos, 190, yPos);
+        yPos += 6;
+        
+        // Table rows
+        charges.forEach(charge => {
+            doc.setFontSize(10);
+            doc.text(charge.description, 20, yPos);
+            doc.text(money(charge.amount), 180, yPos, { align: 'right' });
+            yPos += 8;
+        });
+        
+        // Totals
+        yPos += 4;
+        doc.line(20, yPos, 190, yPos);
+        yPos += 8;
+        doc.setFontSize(11);
+        doc.text('Subtotal:', 20, yPos);
+        doc.text(money(totals.subtotalNoStc), 180, yPos, { align: 'right' });
+        yPos += 8;
+        doc.text(`Sales Tax & City (STC) ${totals.percentages.stcPct}%:`, 20, yPos);
+        doc.text(money(totals.stc), 180, yPos, { align: 'right' });
+        yPos += 8;
+        doc.setFontSize(12);
+        doc.text('Total Due:', 20, yPos);
+        doc.text(money(totals.total), 180, yPos, { align: 'right' });
+        
+        // Policy
+        yPos += 20;
+        doc.setFontSize(8);
+        doc.text('Company Policy: Cleaning Fee $200 • Damage charges based on assessment • No Smoking in vehicle •', 20, yPos, { maxWidth: 170 });
+        yPos += 4;
+        doc.text('Smoking Fee $500 • Late Cancellation / No Show is 75% of base job + associated tolls/parking if applicable.', 20, yPos, { maxWidth: 170 });
+        
+        // Save PDF
+        doc.save(`${invoiceNumber}.pdf`);
+        
+    } catch (error) {
+        console.error('PDF generation error:', error);
+        alert('Error generating PDF. Please try printing instead.');
+    }
+}
+
+function showEmailForm() {
+    $('emailFormContainer').style.display = 'block';
+    $('btnSendEmail').style.display = 'block';
+    $('btnFinalizeInvoice').style.display = 'none';
+    
+    // Pre-fill email form
+    const client = CLIENTS.find(c => c.id === currentInvoiceData.clientId) || {};
+    const invoiceNumber = editingInvoiceId ? (currentInvoiceData?.invoiceNumber || getFormattedInvoiceNumber()) : getFormattedInvoiceNumber();
+    $('emailTo').value = client.email || '';
+    $('emailSubject').value = `Invoice ${invoiceNumber} from LuxRyde Global`;
+    $('emailBody').value = `Dear ${client.name || 'Valued Client'},
+
+Please find attached your invoice ${invoiceNumber} for recent transportation services.
+
+Invoice Total: ${money(computeInvoiceTotals().total)}
+Due Date: ${new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toLocaleDateString()}
+
+You can view and pay this invoice online, or contact us for payment arrangements.
+
+Thank you for choosing LuxRyde Global.
+
+Best regards,
+LuxRyde Global Billing Department
+billing@luxryde.com
+(000) 000-0000`;
+}
+
+$('btnSendEmail').addEventListener('click', function() {
+    const emailTo = $('emailTo').value;
+    const subject = $('emailSubject').value;
+    const body = $('emailBody').value;
+    
+    if (!emailTo) {
+        alert('Please enter recipient email address.');
+        return;
+    }
+    
+    // Create mailto link
+    const mailtoLink = `mailto:${encodeURIComponent(emailTo)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    
+    // Open default email client
+    window.location.href = mailtoLink;
+    
+    alert('Email client opened. The invoice PDF should be attached manually before sending.');
+});
+
+$('btnFinalizeInvoice').addEventListener('click', function() {
+    if (confirm('Finalize and save this invoice? This will create a permanent record.')) {
+        createOrUpdateInvoice();
+        $('invoicePreviewModal').classList.remove('active');
+        $('emailFormContainer').style.display = 'none';
+        $('btnSendEmail').style.display = 'none';
+        $('btnFinalizeInvoice').style.display = 'block';
+    }
+});
+
+// =========================
+// NAVIGATION
+// =========================
+function showPage(pageKey) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+    
+    $(`page-${pageKey}`).classList.add('active');
+    document.querySelector(`.nav button[data-page="${pageKey}"]`).classList.add('active');
+    
+    const titles = {
+        dashboard: 'Dashboard',
+        jobs: 'Jobs / Reservations',
+        clients: 'Clients',
+        drivers: 'Drivers',
+        invoices: 'Invoices',
+        driverpay: 'Driver Pay',
+        settings: 'Settings'
+    };
+    $('pageTitle').textContent = titles[pageKey] || 'LuxRyde';
+    
+    if (pageKey === 'dashboard') renderDashboard();
+    if (pageKey === 'jobs') { renderJobsTable(); refreshJobClientSelector(); }
+    if (pageKey === 'clients') renderClientsTable();
+    if (pageKey === 'drivers') renderDriversTable();
+    if (pageKey === 'invoices') { refreshInvoiceSelectors(); renderInvoicesTable(); updateInvoiceNumber(); }
+    if (pageKey === 'driverpay') { refreshDriverPaySelectors(); renderDriverPayTable(); }
+    if (pageKey === 'settings') renderSettings();
+}
+
+
+// =========================
+// DASHBOARD QUICK EDIT HELPERS (non-breaking)
+// =========================
+function openJobEditor(jobId) {
+    const job = JOBS.find(j => j.id === jobId);
+    if (!job) return;
+    showPage('jobs');
+
+    editingJobId = jobId;
+    $('jobClientSelect').value = job.clientId || '';
+    $('jobClient').value = job.client || '';
+    $('jobPhone').value = job.phone || '';
+    $('jobType').value = job.jobType || 'Point-to-Point (Address)';
+    $('pickupType').value = job.pickupType || 'Address';
+    $('dropType').value = job.dropType || 'Address';
+    $('jobPickup').value = job.pickup || '';
+    $('jobDrop').value = job.drop || '';
+    $('jobPickupCity').value = job.pickupCity || '';
+    $('jobPickupState').value = job.pickupState || '';
+    $('jobPickupZip').value = job.pickupZip || '';
+    $('jobDropCity').value = job.dropCity || '';
+    $('jobDropState').value = job.dropState || '';
+    $('jobDropZip').value = job.dropZip || '';
+    $('jobDate').value = job.pickupDate || '';
+    $('jobTime').value = job.pickupTime || '';
+    $('jobVehicle').value = job.vehicle || '';
+    $('jobDriver').value = job.driver || '';
+    $('jobStatus').value = job.status || 'Booked';
+    $('jobNotes').value = job.notes || '';
+    $('jobServiceNotes').value = job.serviceNotes || '';
+    $('jobGarageOut').value = job.garageOut || '';
+    $('jobGarageIn').value = job.garageIn || '';
+
+    // garage row visibility
+    if (job.jobType === 'As Directed') {
+        $('garageRow').style.display = 'grid';
+    } else {
+        $('garageRow').style.display = 'none';
+    }
+
+    $('btnAddJob').innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Update Job';
+}
+
+function openClientEditor(clientId) {
+    const client = CLIENTS.find(c => c.id === clientId);
+    if (!client) return;
+    showPage('clients');
+
+    editingClientId = clientId;
+    $('clientName').value = client.name || '';
+    $('clientEmail').value = client.email || '';
+    $('clientPhone').value = client.phone || '';
+    $('clientType').value = client.type || 'Individual';
+    $('clientRole').value = client.role || '';
+    $('clientRoleEmail').value = client.roleEmail || '';
+    $('clientRolePhone').value = client.rolePhone || '';
+    $('clientAddress').value = client.address || '';
+    $('clientCity').value = client.city || '';
+    $('clientState').value = client.state || '';
+    $('clientZip').value = client.zip || '';
+    $('btnAddClient').innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Update Client';
+
+    if (client.accountNumber) $('clientAccountNumber').textContent = client.accountNumber;
+}
+
+function openInvoiceEditor(invoiceId) {
+    const invoice = INVOICES.find(i => i.id === invoiceId);
+    if (!invoice) return;
+    showPage('invoices');
+
+    // Mirror existing edit handler logic
+    editingInvoiceId = invoiceId;
+    currentInvoiceData = invoice;
+
+    Array.from($('invoiceJobsSelect').options).forEach(opt => {
+        opt.selected = invoice.jobIds?.includes(opt.value) || false;
+    });
+
+    $('invoiceClientSelect').value = invoice.clientId || '';
+    $('invoiceClient').value = invoice.client || '';
+    $('invoiceEmail').value = invoice.email || '';
+    $('invoiceAddress').value = invoice.address || '';
+    $('invoiceCity').value = invoice.city || '';
+    $('invoiceState').value = invoice.state || '';
+    $('invoiceZip').value = invoice.zip || '';
+
+    $('billType').value = invoice.billing?.type || 'Flat';
+    $('billBase').value = invoice.billing?.base || '';
+    $('billHourlyRate').value = invoice.billing?.hourlyRate || '';
+    $('billHours').value = invoice.billing?.hours || '';
+    $('billWaitRate').value = invoice.billing?.waitRate || '';
+    $('billWaitHours').value = invoice.billing?.waitHours || '';
+    $('billTolls').value = invoice.billing?.tolls || '';
+    $('billParking').value = invoice.billing?.parking || '';
+    $('billExtra').value = invoice.billing?.extra || '';
+    $('billFuelPct').value = invoice.billing?.fuelPct || '';
+    $('billDiscountType').value = invoice.billing?.discountType || '';
+    $('billDiscount').value = invoice.billing?.discountPct || '';
+    $('billGratuityPct').value = invoice.billing?.gratuityPct || '';
+    $('billStcPct').value = invoice.billing?.stcPct || SETTINGS.defaultStc || 0;
+    $('invoiceDate').value = invoice.date || new Date().toISOString().split('T')[0];
+
+    updateInvoiceNumber();
+    syncInvoicePreview();
+    $('btnPreviewInvoice').innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Update Invoice';
+}
+
+document.querySelectorAll('.nav button').forEach(btn => {
+    btn.addEventListener('click', () => showPage(btn.dataset.page));
+});
+
+$('toggleSidebar').addEventListener('click', () => {
+    $('sidebar').classList.toggle('open');
+});
+
+$('quickAddJob').addEventListener('click', () => {
+    showPage('jobs');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+});
+
+// =========================
+// DASHBOARD
+// =========================
+let revChart = null;
+function renderDashboard() {
+    // KPIs
+    const totalRevenue = INVOICES.reduce((sum, inv) => sum + num(inv.totalDue), 0);
+    $('kpiRevenue').textContent = money(totalRevenue);
+    $('kpiJobs').textContent = JOBS.length;
+    $('kpiDue').textContent = INVOICES.filter(inv => inv.status !== 'Paid').length;
+    $('kpiDrivers').textContent = DRIVERS.length;
+    
+    // Today's date
+    const today = new Date();
+    $('todayLabel').textContent = today.toLocaleDateString('en-US', { 
+        weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' 
+    });
+    
+    // Recent jobs (editable)
+    const recentJobs = [...JOBS].sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0)).slice(0, 7);
+    $('recentJobs').innerHTML = recentJobs.map(job => `
+        <tr data-id="${job.id}">
+            <td>${job.pickupDate || '—'}</td>
+            <td>${escapeHtml(job.client || '—')}</td>
+            <td>${escapeHtml((job.pickup || '—') + ' → ' + (job.drop || '—'))}</td>
+            <td><span class="badge ${job.status === 'Done' ? 'ok' : job.status === 'Booked' ? 'draft' : 'due'}">${escapeHtml(job.status || '—')}</span></td>
+            <td><button class="btn tiny edit-recent-job">Edit</button></td>
+        </tr>
+    `).join('') || '<tr><td colspan="5">No jobs yet</td></tr>';
+
+    $('recentJobs').querySelectorAll('.edit-recent-job').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const tr = this.closest('tr');
+            const jobId = tr?.dataset?.id;
+            if (!jobId) return;
+            openJobEditor(jobId);
+        });
+    });
+
+    // Recent invoices (editable)
+    const recentInvoices = [...INVOICES].sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0)).slice(0, 7);
+    if ($('recentInvoices')) {
+        $('recentInvoices').innerHTML = recentInvoices.map(inv => `
+            <tr data-id="${inv.id}">
+                <td>${escapeHtml(inv.invoiceNumber || inv.formattedNumber || '—')}</td>
+                <td>${escapeHtml(inv.date || '—')}</td>
+                <td>${escapeHtml(inv.client || '—')}</td>
+                <td><span class="badge ${inv.status === 'Paid' ? 'ok' : 'due'}">${escapeHtml(inv.status || '—')}</span></td>
+                <td>${money(inv.totalDue)}</td>
+                <td><button class="btn tiny edit-recent-invoice">Edit</button></td>
+            </tr>
+        `).join('') || '<tr><td colspan="6">No invoices yet</td></tr>';
+
+        $('recentInvoices').querySelectorAll('.edit-recent-invoice').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const tr = this.closest('tr');
+                const invoiceId = tr?.dataset?.id;
+                if (!invoiceId) return;
+                openInvoiceEditor(invoiceId);
+            });
+        });
+    }
+
+    // Recent clients (editable)
+    const recentClients = [...CLIENTS].sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0)).slice(0, 7);
+    if ($('recentClients')) {
+        $('recentClients').innerHTML = recentClients.map(c => `
+            <tr data-id="${c.id}">
+                <td>${escapeHtml(c.accountNumber || '—')}</td>
+                <td>${escapeHtml(c.name || '—')}</td>
+                <td>${escapeHtml(c.type || '—')}</td>
+                <td><button class="btn tiny edit-recent-client">Edit</button></td>
+            </tr>
+        `).join('') || '<tr><td colspan="4">No clients yet</td></tr>';
+
+        $('recentClients').querySelectorAll('.edit-recent-client').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const tr = this.closest('tr');
+                const clientId = tr?.dataset?.id;
+                if (!clientId) return;
+                openClientEditor(clientId);
+            });
+        });
+    }
+
+
+    // Chart
+    const ctx = $('revChart').getContext('2d');
+    if (revChart) revChart.destroy();
+    const monthlyData = Array(12).fill(0);
+    INVOICES.forEach(inv => {
+        const date = new Date(inv.date || inv.createdAt);
+        const month = date.getMonth();
+        monthlyData[month] += num(inv.totalDue);
+    });
+    revChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+            datasets: [{
+                label: 'Revenue',
+                data: monthlyData,
+                backgroundColor: '#2CA01C'
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+}
+
+// =========================
+// JOBS MANAGEMENT
+// =========================
+function clearJobForm() {
+    editingJobId = null;
+    $('jobClientSelect').value = '';
+    $('jobClient').value = '';
+    $('jobPhone').value = '';
+    $('jobType').value = 'Point-to-Point (Address)';
+    $('pickupType').value = 'Address';
+    $('dropType').value = 'Address';
+    $('jobPickup').value = '';
+    $('jobDrop').value = '';
+    $('jobPickupCity').value = '';
+    $('jobPickupState').value = '';
+    $('jobPickupZip').value = '';
+    $('jobDropCity').value = '';
+    $('jobDropState').value = '';
+    $('jobDropZip').value = '';
+    $('jobDate').value = '';
+    $('jobTime').value = '';
+    $('jobVehicle').value = '';
+    $('jobDriver').value = '';
+    $('jobStatus').value = 'Booked';
+    $('jobNotes').value = '';
+    $('jobServiceNotes').value = '';
+    $('jobGarageOut').value = '';
+    $('jobGarageIn').value = '';
+    $('garageRow').style.display = 'none';
+    $('btnAddJob').innerHTML = '<i class="fa-solid fa-plus"></i> Add Job';
+}
+
+function getJobFromForm() {
+    return {
+        id: editingJobId || uid(),
+        jobNumber: editingJobId ? null : getNextJobNumber(),
+        clientId: $('jobClientSelect').value || null,
+        client: $('jobClient').value.trim(),
+        phone: $('jobPhone').value.trim(),
+        jobType: $('jobType').value,
+        serviceNotes: $('jobServiceNotes').value.trim(),
+        pickupType: $('pickupType').value,
+        dropType: $('dropType').value,
+        pickup: $('jobPickup').value.trim(),
+        drop: $('jobDrop').value.trim(),
+        pickupCity: $('jobPickupCity').value.trim(),
+        pickupState: $('jobPickupState').value,
+        pickupZip: $('jobPickupZip').value.trim(),
+        dropCity: $('jobDropCity').value.trim(),
+        dropState: $('jobDropState').value,
+        dropZip: $('jobDropZip').value.trim(),
+        pickupDate: $('jobDate').value,
+        pickupTime: $('jobTime').value,
+        vehicle: $('jobVehicle').value.trim(),
+        driver: $('jobDriver').value.trim(),
+        status: $('jobStatus').value,
+        notes: $('jobNotes').value.trim(),
+        garageOutTime: $('jobGarageOut').value,
+        garageInTime: $('jobGarageIn').value,
+        createdAt: new Date().toISOString()
+    };
+}
+
+function addOrUpdateJob() {
+    const job = getJobFromForm();
+    if (!job.client) {
+        alert('Client Name is required.');
+        return;
+    }
+    
+    if (editingJobId) {
+        const index = JOBS.findIndex(j => j.id === editingJobId);
+        if (index !== -1) {
+            job.jobNumber = JOBS[index].jobNumber;
+            JOBS[index] = job;
+        }
+    } else {
+        JOBS.unshift(job);
+    }
+    
+    saveAll();
+    clearJobForm();
+    renderJobsTable();
+    refreshInvoiceSelectors();
+    refreshDriverPaySelectors();
+    renderDashboard();
+    alert(editingJobId ? 'Job updated!' : 'Job added!');
+}
+
+function renderJobsTable() {
+    const html = JOBS.map(job => `
+        <tr data-id="${job.id}">
+            <td>${job.pickupDate || '—'}</td>
+            <td>${escapeHtml(job.client)}</td>
+            <td>${escapeHtml(job.pickup)}</td>
+            <td>${escapeHtml(job.drop)}</td>
+            <td><strong>${job.jobNumber || '—'}</strong></td>
+            <td><span class="badge ${job.status === 'Done' ? 'ok' : job.status === 'Booked' ? 'draft' : 'due'}">${escapeHtml(job.status)}</span></td>
+            <td>
+                <button class="btn tiny edit-job">Edit</button>
+                <button class="btn tiny danger delete-job">Delete</button>
+            </td>
+        </tr>
+    `).join('') || '<tr><td colspan="7">No jobs yet</td></tr>';
+    
+    $('jobsTable').innerHTML = html;
+    
+    // Add event listeners
+    $('jobsTable').querySelectorAll('.edit-job').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const tr = this.closest('tr');
+            const jobId = tr.dataset.id;
+            const job = JOBS.find(j => j.id === jobId);
+            if (!job) return;
+            
+            editingJobId = jobId;
+            $('jobClientSelect').value = job.clientId || '';
+            $('jobClient').value = job.client || '';
+            $('jobPhone').value = job.phone || '';
+            $('jobType').value = job.jobType || 'Point-to-Point (Address)';
+            $('pickupType').value = job.pickupType || 'Address';
+            $('dropType').value = job.dropType || 'Address';
+            $('jobPickup').value = job.pickup || '';
+            $('jobDrop').value = job.drop || '';
+            $('jobPickupCity').value = job.pickupCity || '';
+            $('jobPickupState').value = job.pickupState || '';
+            $('jobPickupZip').value = job.pickupZip || '';
+            $('jobDropCity').value = job.dropCity || '';
+            $('jobDropState').value = job.dropState || '';
+            $('jobDropZip').value = job.dropZip || '';
+            $('jobDate').value = job.pickupDate || '';
+            $('jobTime').value = job.pickupTime || '';
+            $('jobVehicle').value = job.vehicle || '';
+            $('jobDriver').value = job.driver || '';
+            $('jobStatus').value = job.status || 'Booked';
+            $('jobNotes').value = job.notes || '';
+            $('jobServiceNotes').value = job.serviceNotes || '';
+            $('jobGarageOut').value = job.garageOutTime || '';
+            $('jobGarageIn').value = job.garageInTime || '';
+            $('garageRow').style.display = job.jobType === 'As Directed' ? 'flex' : 'none';
+            $('btnAddJob').innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Update Job';
+            
+            // Update client role hint
+            if (job.clientId) {
+                const client = CLIENTS.find(c => c.id === job.clientId);
+                if (client) {
+                    $('jobClientRoleHint').textContent = `${client.name} • ${client.role || ''} • ${client.accountNumber || ''}`;
+                }
+            }
+        });
+    });
+    
+    $('jobsTable').querySelectorAll('.delete-job').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const tr = this.closest('tr');
+            const jobId = tr.dataset.id;
+            if (confirm('Delete this job?')) {
+                JOBS = JOBS.filter(j => j.id !== jobId);
+                saveAll();
+                renderJobsTable();
+                refreshInvoiceSelectors();
+                refreshDriverPaySelectors();
+                renderDashboard();
+            }
+        });
+    });
+}
+
+function refreshJobClientSelector() {
+    const select = $('jobClientSelect');
+    const current = select.value;
+    select.innerHTML = '<option value="">-- Select from Clients --</option>' + 
+        CLIENTS.map(client => `<option value="${client.id}">${escapeHtml(client.name)} (${escapeHtml(client.accountNumber || '')})</option>`).join('');
+    if (current) select.value = current;
+}
+
+$('btnAddJob').addEventListener('click', addOrUpdateJob);
+$('btnClearJob').addEventListener('click', clearJobForm);
+
+$('jobClientSelect').addEventListener('change', function() {
+    const clientId = this.value;
+    const client = CLIENTS.find(c => c.id === clientId);
+    if (client) {
+        $('jobClient').value = client.name;
+        $('jobPhone').value = client.phone;
+        $('jobClientRoleHint').textContent = `${client.name} • ${client.role || ''} • ${client.accountNumber || ''}`;
+    }
+});
+
+$('jobType').addEventListener('change', function() {
+    $('garageRow').style.display = this.value === 'As Directed' ? 'flex' : 'none';
+});
+
+// =========================
+// CLIENTS MANAGEMENT
+// =========================
+function clearClientForm() {
+    editingClientId = null;
+    $('clientName').value = '';
+    $('clientEmail').value = '';
+    $('clientPhone').value = '';
+    $('clientType').value = 'Individual';
+    $('clientRole').value = '';
+    $('clientRoleEmail').value = '';
+    $('clientRolePhone').value = '';
+    $('clientStreet').value = '';
+    $('clientCity').value = '';
+    $('clientState').value = '';
+    $('clientZip').value = '';
+    $('btnAddClient').innerHTML = '<i class="fa-solid fa-user-plus"></i> Add Client';
+}
+
+function getClientFromForm() {
+    return {
+        id: editingClientId || uid(),
+        accountNumber: editingClientId ? null : getNextClientNumber(),
+        name: $('clientName').value.trim(),
+        email: $('clientEmail').value.trim(),
+        phone: $('clientPhone').value.trim(),
+        type: $('clientType').value,
+        role: $('clientRole').value.trim(),
+        roleEmail: $('clientRoleEmail').value.trim(),
+        rolePhone: $('clientRolePhone').value.trim(),
+        street: $('clientStreet').value.trim(),
+        city: $('clientCity').value.trim(),
+        state: $('clientState').value,
+        zip: $('clientZip').value.trim(),
+        createdAt: new Date().toISOString()
+    };
+}
+
+function addOrUpdateClient() {
+    const client = getClientFromForm();
+    if (!client.name) {
+        alert('Client Name is required.');
+        return;
+    }
+    
+    if (editingClientId) {
+        const index = CLIENTS.findIndex(c => c.id === editingClientId);
+        if (index !== -1) {
+            client.accountNumber = CLIENTS[index].accountNumber;
+            CLIENTS[index] = client;
+        }
+    } else {
+        CLIENTS.unshift(client);
+    }
+    
+    saveAll();
+    clearClientForm();
+    renderClientsTable();
+    refreshJobClientSelector();
+    refreshInvoiceSelectors();
+    alert(editingClientId ? 'Client updated!' : 'Client added!');
+}
+
+function renderClientsTable() {
+    const html = CLIENTS.map(client => `
+        <tr data-id="${client.id}">
+            <td>
+                <div style="font-weight:600;">${escapeHtml(client.name)}</div>
+                <div style="font-size:11px; color: var(--primary-dark);">${client.accountNumber || '—'}</div>
+            </td>
+            <td>${escapeHtml(client.type)}</td>
+            <td>${escapeHtml(client.role || '—')}</td>
+            <td>${escapeHtml(client.phone || '—')}</td>
+            <td>${escapeHtml(client.email || '—')}</td>
+            <td>
+                <button class="btn tiny edit-client">Edit</button>
+                <button class="btn tiny danger delete-client">Delete</button>
+            </td>
+        </tr>
+    `).join('') || '<tr><td colspan="6">No clients yet</td></tr>';
+    
+    $('clientsTable').innerHTML = html;
+    
+    $('clientsTable').querySelectorAll('.edit-client').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const tr = this.closest('tr');
+            const clientId = tr.dataset.id;
+            const client = CLIENTS.find(c => c.id === clientId);
+            if (!client) return;
+            
+            editingClientId = clientId;
+            $('clientName').value = client.name;
+            $('clientEmail').value = client.email;
+            $('clientPhone').value = client.phone;
+            $('clientType').value = client.type;
+            $('clientRole').value = client.role || '';
+            $('clientRoleEmail').value = client.roleEmail || '';
+            $('clientRolePhone').value = client.rolePhone || '';
+            $('clientStreet').value = client.street || '';
+            $('clientCity').value = client.city || '';
+            $('clientState').value = client.state || '';
+            $('clientZip').value = client.zip || '';
+            $('btnAddClient').innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Update Client';
+            
+            // Show existing account number
+            if (client.accountNumber) {
+                $('clientAccountNumber').textContent = client.accountNumber;
+            }
+        });
+    });
+    
+    $('clientsTable').querySelectorAll('.delete-client').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const tr = this.closest('tr');
+            const clientId = tr.dataset.id;
+            if (confirm('Delete this client?')) {
+                CLIENTS = CLIENTS.filter(c => c.id !== clientId);
+                saveAll();
+                renderClientsTable();
+                refreshJobClientSelector();
+                refreshInvoiceSelectors();
+            }
+        });
+    });
+}
+
+$('btnAddClient').addEventListener('click', addOrUpdateClient);
+$('btnClearClient').addEventListener('click', clearClientForm);
+
+// =========================
+// DRIVERS MANAGEMENT
+// =========================
+function clearDriverForm() {
+    editingDriverId = null;
+    $('driverName').value = '';
+    $('driverPhone').value = '';
+    $('driverEmail').value = '';
+    $('driverPayPct').value = '';
+    $('btnAddDriver').innerHTML = '<i class="fa-solid fa-id-card"></i> Add Driver';
+}
+
+function getDriverFromForm() {
+    return {
+        id: editingDriverId || uid(),
+        driverNumber: editingDriverId ? null : getNextDriverNumber(),
+        name: $('driverName').value.trim(),
+        phone: $('driverPhone').value.trim(),
+        email: $('driverEmail').value.trim(),
+        payPct: num($('driverPayPct').value),
+        createdAt: new Date().toISOString()
+    };
+}
+
+function addOrUpdateDriver() {
+    const driver = getDriverFromForm();
+    if (!driver.name) {
+        alert('Driver Name is required.');
+        return;
+    }
+    
+    if (editingDriverId) {
+        const index = DRIVERS.findIndex(d => d.id === editingDriverId);
+        if (index !== -1) {
+            driver.driverNumber = DRIVERS[index].driverNumber;
+            DRIVERS[index] = driver;
+        }
+    } else {
+        DRIVERS.unshift(driver);
+    }
+    
+    saveAll();
+    clearDriverForm();
+    renderDriversTable();
+    refreshDriverPaySelectors();
+    renderDashboard();
+    alert(editingDriverId ? 'Driver updated!' : 'Driver added!');
+}
+
+function renderDriversTable() {
+    const html = DRIVERS.map(driver => `
+        <tr data-id="${driver.id}">
+            <td>
+                <div style="font-weight:600;">${escapeHtml(driver.name)}</div>
+                <div style="font-size:11px; color: var(--primary-dark);">${driver.driverNumber || '—'}</div>
+            </td>
+            <td>${escapeHtml(driver.phone || '—')}</td>
+            <td>${escapeHtml(driver.email || '—')}</td>
+            <td>${driver.payPct}%</td>
+            <td>
+                <button class="btn tiny edit-driver">Edit</button>
+                <button class="btn tiny danger delete-driver">Delete</button>
+            </td>
+        </tr>
+    `).join('') || '<tr><td colspan="5">No drivers yet</td></tr>';
+    
+    $('driversTable').innerHTML = html;
+    
+    $('driversTable').querySelectorAll('.edit-driver').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const tr = this.closest('tr');
+            const driverId = tr.dataset.id;
+            const driver = DRIVERS.find(d => d.id === driverId);
+            if (!driver) return;
+            
+            editingDriverId = driverId;
+            $('driverName').value = driver.name;
+            $('driverPhone').value = driver.phone || '';
+            $('driverEmail').value = driver.email || '';
+            $('driverPayPct').value = driver.payPct || '';
+            $('btnAddDriver').innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Update Driver';
+            
+            // Show existing driver number
+            if (driver.driverNumber) {
+                $('driverNumberDisplay').textContent = driver.driverNumber;
+            }
+        });
+    });
+    
+    $('driversTable').querySelectorAll('.delete-driver').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const tr = this.closest('tr');
+            const driverId = tr.dataset.id;
+            if (confirm('Delete this driver?')) {
+                DRIVERS = DRIVERS.filter(d => d.id !== driverId);
+                saveAll();
+                renderDriversTable();
+                refreshDriverPaySelectors();
+                renderDashboard();
+            }
+        });
+    });
+}
+
+$('btnAddDriver').addEventListener('click', addOrUpdateDriver);
+$('btnClearDriver').addEventListener('click', clearDriverForm);
+
+// =========================
+// INVOICES MANAGEMENT
+// =========================
+function updateInvoiceNumber() {
+    if (editingInvoiceId && currentInvoiceData?.invoiceNumber) {
+        // When editing, show the existing invoice number
+        $('invoiceNumberDisplay').textContent = currentInvoiceData.invoiceNumber;
+        $('invNum').textContent = currentInvoiceData.invoiceNumber;
+    } else {
+        // When creating new, show the next invoice number
+        const invoiceNumber = getFormattedInvoiceNumber();
+        $('invoiceNumberDisplay').textContent = invoiceNumber;
+        $('invNum').textContent = invoiceNumber;
+    }
+}
+
+function refreshInvoiceSelectors() {
+    // Jobs selector
+    const jobsSelect = $('invoiceJobsSelect');
+    jobsSelect.innerHTML = JOBS.map(job => 
+        `<option value="${job.id}">${job.jobNumber || ''} • ${job.pickupDate || ''} • ${escapeHtml(job.client)} • ${escapeHtml(job.pickup)} → ${escapeHtml(job.drop)}</option>`
+    ).join('');
+    
+    // Client selector
+    const clientSelect = $('invoiceClient');
+    clientSelect.innerHTML = CLIENTS.map(client => 
+        `<option value="${client.id}">${escapeHtml(client.name)} (${escapeHtml(client.accountNumber || '')})</option>`
+    ).join('');
+}
+
+function syncInvoicePreview() {
+    const totals = computeInvoiceTotals();
+    $('prevTotalNoStc').textContent = money(totals.subtotalNoStc);
+    $('prevStcAmt').textContent = money(totals.stc);
+    $('prevTotalDue').textContent = money(totals.total);
+    
+    // Update invoice date
+    $('invDate').textContent = new Date($('invoiceDate').value).toLocaleDateString();
+    
+    // Client info
+    const clientId = $('invoiceClient').value;
+    const client = CLIENTS.find(c => c.id === clientId);
+    if (client) {
+        $('prevClientName').textContent = client.name;
+        $('prevClientType').textContent = client.role || client.type;
+        $('prevClientPhone').textContent = client.phone;
+        $('prevClientEmail').textContent = client.email;
+        $('prevClientAddr').textContent = [client.street, client.city, client.state, client.zip].filter(Boolean).join(', ');
+    }
+    
+    // Job info (first selected job)
+    const selectedJobIds = Array.from($('invoiceJobsSelect').selectedOptions).map(opt => opt.value);
+    if (selectedJobIds.length > 0) {
+        const job = JOBS.find(j => j.id === selectedJobIds[0]);
+        if (job) {
+            $('prevPickup').textContent = job.pickup;
+            $('prevDrop').textContent = job.drop;
+            $('prevPickupDT').textContent = `${job.pickupDate} ${job.pickupTime}`;
+            $('prevDriver').textContent = job.driver;
+            $('prevVehicle').textContent = job.vehicle;
+        }
+    }
+}
+
+function clearInvoiceForm() {
+    editingInvoiceId = null;
+    currentInvoiceData = null;
+    $('invoiceJobsSelect').querySelectorAll('option').forEach(opt => opt.selected = false);
+    $('invoiceClient').selectedIndex = 0;
+    $('billFlat').value = '';
+    $('billHourlyRate').value = '';
+    $('billHourlyHours').value = '';
+    $('billWaitRate').value = '';
+    $('billWaitHours').value = '';
+    $('billTolls').value = '';
+    $('billParking').value = '';
+    $('billExtra').value = '';
+    $('billFuelPct').value = '';
+    $('billDiscountType').value = '';
+    $('billDiscount').value = '';
+    $('billGratuityPct').value = '';
+    $('billStcPct').value = SETTINGS.defaultStc || 0;
+    updateInvoiceNumber();
+    syncInvoicePreview();
+}
+
+function previewInvoice() {
+    const selectedJobIds = Array.from($('invoiceJobsSelect').selectedOptions).map(opt => opt.value);
+    if (selectedJobIds.length === 0) {
+        alert('Select at least one job.');
+        return;
+    }
+    
+    const clientId = $('invoiceClient').value;
+    if (!clientId) {
+        alert('Select a client.');
+        return;
+    }
+    
+    const invoiceData = {
+        clientId: clientId,
+        jobIds: selectedJobIds,
+        invoiceNumber: editingInvoiceId ? (currentInvoiceData?.invoiceNumber || getFormattedInvoiceNumber()) : getFormattedInvoiceNumber(),
+        invoiceDate: $('invoiceDate').value
+    };
+    
+    showInvoicePreview(invoiceData);
+}
+
+function createOrUpdateInvoice() {
+    const selectedJobIds = Array.from($('invoiceJobsSelect').selectedOptions).map(opt => opt.value);
+    if (selectedJobIds.length === 0) {
+        alert('Select at least one job.');
+        return;
+    }
+    
+    const clientId = $('invoiceClient').value;
+    if (!clientId) {
+        alert('Select a client.');
+        return;
+    }
+    
+    const totals = computeInvoiceTotals();
+    const invoiceNumber = editingInvoiceId ? (currentInvoiceData?.invoiceNumber || getFormattedInvoiceNumber()) : getFormattedInvoiceNumber();
+    
+    // Only increment counter if creating new invoice
+    if (!editingInvoiceId) {
+        getNextInvoiceNumber(); // This increments the counter
+    }
+    
+    const invoice = {
+        id: editingInvoiceId || uid(),
+        invoiceNumber: invoiceNumber,
+        date: $('invoiceDate').value,
+        status: 'Due',
+        clientId: clientId,
+        jobIds: selectedJobIds,
+        billing: {
+            flat: num($('billFlat').value),
+            hourlyRate: num($('billHourlyRate').value),
+            hourlyHours: num($('billHourlyHours').value),
+            waitRate: num($('billWaitRate').value),
+            waitHours: num($('billWaitHours').value),
+            tolls: num($('billTolls').value),
+            parking: num($('billParking').value),
+            extra: num($('billExtra').value),
+            fuelPct: num($('billFuelPct').value),
+            discountType: $('billDiscountType').value,
+            discountPct: num($('billDiscount').value),
+            gratuityPct: num($('billGratuityPct').value),
+            stcPct: num($('billStcPct').value)
+        },
+        subtotal: totals.subtotalNoStc,
+        stcAmt: totals.stc,
+        totalDue: totals.total,
+        createdAt: new Date().toISOString()
+    };
+    
+    if (editingInvoiceId) {
+        const index = INVOICES.findIndex(i => i.id === editingInvoiceId);
+        if (index !== -1) INVOICES[index] = invoice;
+    } else {
+        INVOICES.unshift(invoice);
+    }
+    
+    saveAll();
+    renderInvoicesTable();
+    renderDashboard();
+    clearInvoiceForm();
+    alert(editingInvoiceId ? 'Invoice updated!' : 'Invoice created!');
+}
+
+function renderInvoicesTable() {
+    const html = INVOICES.map(inv => {
+        const client = CLIENTS.find(c => c.id === inv.clientId) || {};
+        return `
+            <tr data-id="${inv.id}">
+                <td><strong>${inv.invoiceNumber || 'INV-' + inv.id.slice(-6)}</strong></td>
+                <td>${escapeHtml(client.name || '—')}</td>
+                <td>${new Date(inv.date).toLocaleDateString()}</td>
+                <td>${inv.jobIds?.length || 0}</td>
+                <td>${money(inv.totalDue)}</td>
+                <td><span class="badge ${inv.status === 'Paid' ? 'ok' : 'due'}">${inv.status}</span></td>
+                <td>
+                    <button class="btn tiny edit-invoice">Edit</button>
+                    <button class="btn tiny danger delete-invoice">Delete</button>
+                    <button class="btn tiny view-invoice">View</button>
+                </td>
+            </tr>
+        `;
+    }).join('') || '<tr><td colspan="7">No invoices yet</td></tr>';
+    
+    $('invoicesTable').innerHTML = html;
+    
+    $('invoicesTable').querySelectorAll('.edit-invoice').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const tr = this.closest('tr');
+            const invoiceId = tr.dataset.id;
+            const invoice = INVOICES.find(i => i.id === invoiceId);
+            if (!invoice) return;
+            
+            editingInvoiceId = invoiceId;
+            currentInvoiceData = invoice;
+            
+            // Select jobs
+            Array.from($('invoiceJobsSelect').options).forEach(opt => {
+                opt.selected = invoice.jobIds?.includes(opt.value) || false;
+            });
+            
+            // Select client
+            $('invoiceClient').value = invoice.clientId;
+            
+            // Fill billing fields
+            $('billFlat').value = invoice.billing?.flat || '';
+            $('billHourlyRate').value = invoice.billing?.hourlyRate || '';
+            $('billHourlyHours').value = invoice.billing?.hourlyHours || '';
+            $('billWaitRate').value = invoice.billing?.waitRate || '';
+            $('billWaitHours').value = invoice.billing?.waitHours || '';
+            $('billTolls').value = invoice.billing?.tolls || '';
+            $('billParking').value = invoice.billing?.parking || '';
+            $('billExtra').value = invoice.billing?.extra || '';
+            $('billFuelPct').value = invoice.billing?.fuelPct || '';
+            $('billDiscountType').value = invoice.billing?.discountType || '';
+            $('billDiscount').value = invoice.billing?.discountPct || '';
+            $('billGratuityPct').value = invoice.billing?.gratuityPct || '';
+            $('billStcPct').value = invoice.billing?.stcPct || SETTINGS.defaultStc || 0;
+            $('invoiceDate').value = invoice.date || new Date().toISOString().split('T')[0];
+            
+            updateInvoiceNumber();
+            syncInvoicePreview();
+            $('btnPreviewInvoice').innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Update Invoice';
+        });
+    });
+    
+    $('invoicesTable').querySelectorAll('.delete-invoice').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const tr = this.closest('tr');
+            const invoiceId = tr.dataset.id;
+            if (confirm('Delete this invoice?')) {
+                INVOICES = INVOICES.filter(i => i.id !== invoiceId);
+                saveAll();
+                renderInvoicesTable();
+                renderDashboard();
+            }
+        });
+    });
+    
+    $('invoicesTable').querySelectorAll('.view-invoice').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const tr = this.closest('tr');
+            const invoiceId = tr.dataset.id;
+            const invoice = INVOICES.find(i => i.id === invoiceId);
+            if (!invoice) return;
+            
+            // Load invoice data for preview
+            currentInvoiceData = invoice;
+            showInvoicePreview(invoice);
+        });
+    });
+}
+
+$('btnPreviewInvoice').addEventListener('click', previewInvoice);
+$('btnClearInvoice').addEventListener('click', clearInvoiceForm);
+
+// Live preview updates
+['billFlat', 'billHourlyRate', 'billHourlyHours', 'billWaitRate', 'billWaitHours',
+ 'billTolls', 'billParking', 'billExtra', 'billFuelPct', 'billDiscount',
+ 'billGratuityPct', 'billStcPct', 'invoiceClient', 'invoiceJobsSelect', 'invoiceDate'].forEach(id => {
+    $(id).addEventListener('input', syncInvoicePreview);
+    $(id).addEventListener('change', syncInvoicePreview);
+});
+
+// =========================
+// DRIVER PAY MANAGEMENT
+// =========================
+function refreshDriverPaySelectors() {
+    // Job selector
+    const jobSelect = $('dpJobSelect');
+    jobSelect.innerHTML = JOBS.map(job => 
+        `<option value="${job.id}">${job.jobNumber || ''} • ${job.pickupDate || ''} • ${escapeHtml(job.client)}</option>`
+    ).join('');
+    
+    // Driver selector
+    const driverSelect = $('dpDriverSelect');
+    driverSelect.innerHTML = DRIVERS.map(driver => 
+        `<option value="${driver.id}">${driver.driverNumber || ''} • ${escapeHtml(driver.name)} (${driver.payPct}%)</option>`
+    ).join('');
+}
+
+function clearDriverPayForm() {
+    $('dpJobSelect').selectedIndex = 0;
+    $('dpDriverSelect').selectedIndex = 0;
+    $('dpJobTotal').value = '';
+    $('dpPayAmount').value = '';
+}
+
+function payDriver() {
+    const jobId = $('dpJobSelect').value;
+    const driverId = $('dpDriverSelect').value;
+    const jobTotal = num($('dpJobTotal').value);
+    const payAmount = num($('dpPayAmount').value);
+    
+    if (!jobId || !driverId) {
+        alert('Please select a job and driver.');
+        return;
+    }
+    
+    if (jobTotal <= 0 || payAmount <= 0) {
+        alert('Please enter valid amounts.');
+        return;
+    }
+    
+    const job = JOBS.find(j => j.id === jobId);
+    const driver = DRIVERS.find(d => d.id === driverId);
+    
+    DRIVER_PAYS.unshift({
+        id: uid(),
+        date: new Date().toISOString(),
+        jobId: jobId,
+        driverId: driverId,
+        jobLabel: job ? `${job.jobNumber || ''} • ${job.client} • ${job.pickup} → ${job.drop}` : 'Unknown Job',
+        driverName: driver ? `${driver.driverNumber || ''} • ${driver.name}` : 'Unknown Driver',
+        jobTotal: jobTotal,
+        payAmount: payAmount,
+        createdAt: new Date().toISOString()
+    });
+    
+    saveAll();
+    renderDriverPayTable();
+    clearDriverPayForm();
+    alert('Payment recorded!');
+}
+
+function renderDriverPayTable() {
+    const html = DRIVER_PAYS.map(payment => `
+        <tr>
+            <td>${new Date(payment.date).toLocaleDateString()}</td>
+            <td>${escapeHtml(payment.driverName)}</td>
+            <td>${escapeHtml(payment.jobLabel)}</td>
+            <td>${money(payment.payAmount)}</td>
+        </tr>
+    `).join('') || '<tr><td colspan="4">No payments yet</td></tr>';
+    
+    $('driverPayTable').innerHTML = html;
+}
+
+$('btnPayDriver').addEventListener('click', payDriver);
+$('btnClearPay').addEventListener('click', clearDriverPayForm);
+
+// =========================
+// SETTINGS MANAGEMENT
+// =========================
+function renderSettings() {
+    $('setDefaultStc').value = SETTINGS.defaultStc || 0;
+    $('setTax').value = SETTINGS.tax || 0;
+}
+
+$('setDefaultStc').addEventListener('input', function() {
+    SETTINGS.defaultStc = num(this.value);
+    saveAll();
+});
+
+$('setTax').addEventListener('input', function() {
+    SETTINGS.tax = num(this.value);
+    saveAll();
+});
+
+$('btnExport').addEventListener('click', function() {
+    const data = {
+        JOBS, CLIENTS, DRIVERS, INVOICES, DRIVER_PAYS, SETTINGS, COUNTERS,
+        exportedAt: new Date().toISOString()
+    };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `luxryde-backup-${Date.now()}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    alert('Data exported!');
+});
+
+$('btnImport').addEventListener('click', function() {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'application/json';
+    input.onchange = function(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        
+        const reader = new FileReader();
+        reader.onload = function() {
+            try {
+                const data = JSON.parse(reader.result);
+                JOBS = data.JOBS || [];
+                CLIENTS = data.CLIENTS || [];
+                DRIVERS = data.DRIVERS || [];
+                INVOICES = data.INVOICES || [];
+                DRIVER_PAYS = data.DRIVER_PAYS || [];
+                SETTINGS = data.SETTINGS || {};
+                COUNTERS = data.COUNTERS || { client: 2011, job: 10268, driver: 1011, invoice: 1001 };
+                
+                saveAll();
+                showPage('dashboard');
+                renderDashboard();
+                alert('Data imported!');
+            } catch (err) {
+                alert('Error importing: ' + err.message);
+            }
+        };
+        reader.readAsText(file);
+    };
+    input.click();
+});
+
+$('btnReset').addEventListener('click', function() {
+    if (confirm('Reset ALL data? This cannot be undone.')) {
+        localStorage.clear();
+        JOBS = [];
+        CLIENTS = [];
+        DRIVERS = [];
+        INVOICES = [];
+        DRIVER_PAYS = [];
+        SETTINGS = { defaultStc: 0, tax: 0 };
+        COUNTERS = { client: 2011, job: 10268, driver: 1011, invoice: 1001 };
+        
+        showPage('dashboard');
+        renderDashboard();
+        alert('All data reset!');
+    }
+});
+
+// =========================
+// INITIALIZATION
+// =========================
+function init() {
+    loadAll();
+    renderDashboard();
+    
+    // Populate state dropdowns
+    const states = ['AL','AK','AZ','AR','CA','CO','CT','DE','FL','GA','HI','ID','IL','IN','IA','KS','KY','LA','ME','MD','MA','MI','MN','MS','MO','MT','NE','NV','NH','NJ','NM','NY','NC','ND','OH','OK','OR','PA','RI','SC','SD','TN','TX','UT','VT','VA','WA','WV','WI','WY'];
+    
+    ['clientState', 'jobPickupState', 'jobDropState'].forEach(id => {
+        const select = $(id);
+        if (select) {
+            select.innerHTML = '<option value="">Select state</option>' + 
+                states.map(state => `<option value="${state}">${state}</option>`).join('');
+        }
+    });
+    
+    // Set today's date in job form
+    const today = new Date().toISOString().split('T')[0];
+    $('jobDate').value = today;
+    $('invoiceDate').value = today;
+    
+    // Set default STC in invoice form
+    $('billStcPct').value = SETTINGS.defaultStc || 0;
+    
+    // Update invoice number display
+    updateInvoiceNumber();
+    syncInvoicePreview();
+}
+
+// Start the application
+init();
+
+
+// Dashboard KPI navigation
+document.querySelectorAll('.kpi-click').forEach(card => {
+    card.addEventListener('click', () => {
+        const k = card.dataset.kpi;
+        if (k === 'jobs') showPage('jobs');
+        else if (k === 'due' || k === 'revenue') showPage('invoices');
+        else if (k === 'drivers') showPage('drivers');
+    });
+});
+
+
+// =========================
+// PWA: SERVICE WORKER REGISTER (non-breaking)
+// =========================
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(err => console.warn('SW registration failed', err));
+    });
+}
+</script>
+
+
+<script>
+// =========================
+// Phone Auto-Format (US/CA + International)
+// - US/Canada: 000-000-0000 (supports leading 1)
+// - International: if user starts with "+", keeps "+" and formats in readable groups
+// NOTE: "popular local format" varies by country; we apply a sensible generic grouping.
+// =========================
+(function(){
+  function digitsOnly(s){ return (s||'').replace(/\D+/g,''); }
+
+  function formatUSCA(raw){
+    let d = digitsOnly(raw);
+    if (d.length === 11 && d.startsWith('1')) d = d.slice(1);
+    if (d.length <= 3) return d;
+    if (d.length <= 6) return d.slice(0,3) + '-' + d.slice(3);
+    return d.slice(0,3) + '-' + d.slice(3,6) + '-' + d.slice(6,10);
+  }
+
+  // Generic international grouping:
+  // +CCC XXXX XXXX ... (3 for country code when possible, then 3-4 chunks)
+  function formatIntl(raw){
+    const hasPlus = /^\s*\+/.test(raw);
+    let d = digitsOnly(raw);
+    if (!hasPlus && raw.trim().length && raw.trim()[0] !== '+') {
+      // If user didn't type "+", don't force it; fall back to US/CA when possible.
+      if (d.length === 10 || (d.length === 11 && d.startsWith('1'))) return formatUSCA(raw);
+      return d;
+    }
+    if (!d.length) return '+';
+
+    // Choose a 1-3 digit country code heuristic:
+    let cc = '';
+    let rest = d;
+    if (d.startsWith('1')) { cc = '1'; rest = d.slice(1); }
+    else if (d.length >= 3) { cc = d.slice(0,3); rest = d.slice(3); }
+    else { cc = d; rest = ''; }
+
+    const groups = [];
+    while (rest.length) {
+      if (rest.length === 4) { groups.push(rest); break; }
+      groups.push(rest.slice(0,3));
+      rest = rest.slice(3);
+      if (rest.length === 8) { groups.push(rest.slice(0,4)); groups.push(rest.slice(4)); break; }
+      if (rest.length === 7) { groups.push(rest.slice(0,3)); groups.push(rest.slice(3)); break; }
+      if (rest.length === 6) { groups.push(rest.slice(0,3)); groups.push(rest.slice(3)); break; }
+      if (rest.length === 5) { groups.push(rest.slice(0,2)); groups.push(rest.slice(2)); break; }
+    }
+    return '+' + cc + (groups.length ? ' ' + groups.join(' ') : '');
+  }
+
+  function isPhoneInput(el){
+    if (!el || el.nodeType !== 1) return false;
+    const tag = el.tagName.toLowerCase();
+    if (tag !== 'input' && tag !== 'textarea') return false;
+    const t = (el.getAttribute('type')||'').toLowerCase();
+    const id = (el.id||'').toLowerCase();
+    const name = (el.getAttribute('name')||'').toLowerCase();
+    const cls = (el.className||'').toLowerCase();
+    const ph = (el.getAttribute('placeholder')||'').toLowerCase();
+    return (
+      t === 'tel' ||
+      id.includes('phone') || name.includes('phone') ||
+      cls.includes('phone') || ph.includes('phone')
+    );
+  }
+
+  function applyFormat(el, force){
+    if (!isPhoneInput(el)) return;
+    const v = el.value || '';
+    if (!v) return;
+    const trimmed = v.trim();
+    const next = trimmed.startsWith('+') ? formatIntl(trimmed) : formatUSCA(trimmed);
+
+    if (!force) {
+      const d = digitsOnly(v);
+      if (trimmed.startsWith('+')) {
+        if (d.length <= 3) { el.value = '+' + d; return; }
+      } else {
+        if (d.length <= 3) { el.value = d; return; }
+      }
+    }
+    el.value = next;
+  }
+
+  // Delegated listeners so it works for dynamically created fields too
+  document.addEventListener('input', (e) => {
+    const el = e.target;
+    if (!isPhoneInput(el)) return;
+    applyFormat(el, false);
+  }, true);
+
+  document.addEventListener('blur', (e) => {
+    const el = e.target;
+    if (!isPhoneInput(el)) return;
+    const v = (el.value||'').trim();
+    if (!v) return;
+    el.value = v.startsWith('+') ? formatIntl(v) : formatUSCA(v);
+  }, true);
+
+  // Improve mobile keypad + placeholders (non-breaking)
+  window.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('input,textarea').forEach(el => {
+      if (!isPhoneInput(el)) return;
+      if (!el.getAttribute('inputmode')) el.setAttribute('inputmode','tel');
+      if (!el.getAttribute('autocomplete')) el.setAttribute('autocomplete','tel');
+      if (!el.getAttribute('placeholder')) el.setAttribute('placeholder','000-000-0000 or +CountryCode ...');
+    });
+  });
+})();
+</script>
+
+
+<script>
+// =========================
+// Field Constraints + Compact Sizing (non-breaking)
+// Inspired by common invoice apps: keep essential fields short (qty, rate, price, amount)
+// and cap text fields to reasonable lengths.
+// =========================
+(function(){
+  const rx = {
+    money: /^[0-9]*([.][0-9]{0,2})?$/,
+    hours: /^[0-9]*([.][0-9]{0,2})?$/,
+    zip: /^[0-9]{0,5}(-[0-9]{0,4})?$/,
+  };
+
+  function setAttr(el, k, v){ if (!el.getAttribute(k)) el.setAttribute(k, v); }
+  function hasAny(hay, arr){ return arr.some(s => hay.includes(s)); }
+
+  function applyConstraints(el){
+    if (!el || el.nodeType !== 1) return;
+    const tag = el.tagName.toLowerCase();
+    if (tag !== 'input' && tag !== 'textarea' && tag !== 'select') return;
+
+    const type = (el.getAttribute('type')||'').toLowerCase();
+    const id = (el.id||'').toLowerCase();
+    const name = (el.getAttribute('name')||'').toLowerCase();
+    const ph = (el.getAttribute('placeholder')||'').toLowerCase();
+    const key = (id + ' ' + name + ' ' + ph).trim();
+
+    // Add compact styling class (safe)
+    if (!el.classList.contains('compact-field')) el.classList.add('compact-field');
+
+    // PHONE handled elsewhere (do not override)
+    if (type === 'tel' || key.includes('phone')) return;
+
+    // MONEY / PRICE / RATE / AMOUNT style fields
+    if (tag === 'input' && (type === 'number' || type === 'text' || type === 'tel') &&
+        hasAny(key, ['amount','total','due','rate','price','fare','flat','base','hourly','waiting','toll','tolls','parking','extra','fuel','stc','tax','gratuity','tip','tips','discount'])) {
+      setAttr(el, 'inputmode', 'decimal');
+      setAttr(el, 'maxlength', '12'); // e.g., 999999999.99
+      // pattern is advisory; we validate gently on blur
+      setAttr(el, 'pattern', '[0-9]*([.][0-9]{0,2})?');
+      el.classList.add('compact-num');
+      return;
+    }
+
+    // QTY / HOURS
+    if (tag === 'input' && hasAny(key, ['qty','quantity','hours','hr','hrs'])) {
+      setAttr(el, 'inputmode', 'decimal');
+      setAttr(el, 'maxlength', '6'); // 999.99
+      setAttr(el, 'pattern', '[0-9]*([.][0-9]{0,2})?');
+      el.classList.add('compact-small');
+      return;
+    }
+
+    // ZIP
+    if (tag === 'input' && hasAny(key, ['zip','postal'])) {
+      setAttr(el, 'inputmode', 'text');
+      setAttr(el, 'maxlength', '10'); // 12345-6789
+      setAttr(el, 'pattern', '[0-9]{0,5}(-[0-9]{0,4})?');
+      el.classList.add('compact-zip');
+      return;
+    }
+
+    // STATE (if any state text input exists)
+    if (tag === 'input' && hasAny(key, ['state','province'])) {
+      setAttr(el, 'maxlength', '2');
+      el.classList.add('compact-state');
+      return;
+    }
+
+    // INVOICE NUMBER / PO
+    if (tag === 'input' && hasAny(key, ['invoice','inv #','inv#','po','purchase order'])) {
+      setAttr(el, 'maxlength', '24');
+      return;
+    }
+
+    // NAME FIELDS
+    if (tag === 'input' && hasAny(key, ['first','last','name','company','client'])) {
+      setAttr(el, 'maxlength', '60');
+      return;
+    }
+
+    // EMAIL
+    if (tag === 'input' && (type === 'email' || key.includes('email'))) {
+      setAttr(el, 'maxlength', '80');
+      return;
+    }
+
+    // ADDRESS / CITY
+    if (tag === 'input' && hasAny(key, ['address','street','city','suite'])) {
+      setAttr(el, 'maxlength', '80');
+      return;
+    }
+
+    // NOTES / TERMS
+    if (tag === 'textarea' && hasAny(key, ['note','notes','term','terms','memo'])) {
+      setAttr(el, 'maxlength', '600');
+      return;
+    }
+  }
+
+  // Apply to current & future fields (safe for dynamic forms)
+  function scan(){
+    document.querySelectorAll('input,select,textarea').forEach(applyConstraints);
+  }
+
+  document.addEventListener('DOMContentLoaded', scan);
+
+  // Observe dynamic insertions (forms/sheets)
+  const mo = new MutationObserver((mutations) => {
+    for (const m of mutations){
+      if (m.addedNodes && m.addedNodes.length){
+        m.addedNodes.forEach(node => {
+          if (node.nodeType !== 1) return;
+          if (node.matches && node.matches('input,select,textarea')) applyConstraints(node);
+          if (node.querySelectorAll) node.querySelectorAll('input,select,textarea').forEach(applyConstraints);
+        });
+      }
+    }
+  });
+  mo.observe(document.documentElement, {childList:true, subtree:true});
+
+  // Gentle validation: fix obvious invalid money/hours on blur without blocking typing
+  document.addEventListener('blur', (e) => {
+    const el = e.target;
+    if (!el || el.nodeType !== 1) return;
+    const id = (el.id||'').toLowerCase();
+    const name = (el.getAttribute('name')||'').toLowerCase();
+    const ph = (el.getAttribute('placeholder')||'').toLowerCase();
+    const key = (id + ' ' + name + ' ' + ph).trim();
+
+    if (el.tagName.toLowerCase() !== 'input') return;
+
+    if (hasAny(key, ['amount','total','due','rate','price','fare','flat','base','hourly','waiting','toll','tolls','parking','extra','fuel','stc','tax','gratuity','tip','tips','discount','qty','quantity','hours','hr','hrs'])) {
+      const v = (el.value||'').trim();
+      if (!v) return;
+      // normalize comma and extra chars
+      const cleaned = v.replace(/,/g,'').replace(/[^0-9.]/g,'');
+      // keep only first decimal point
+      const parts = cleaned.split('.');
+      let norm = parts[0] || '';
+      if (parts.length > 1) norm += '.' + parts.slice(1).join('').slice(0,2);
+      el.value = norm;
+    }
+
+    if (hasAny(key, ['zip','postal'])) {
+      const v = (el.value||'').trim();
+      if (!v) return;
+      const d = v.replace(/[^0-9-]/g,'');
+      el.value = d.slice(0,10);
+    }
+
+    if (hasAny(key, ['state','province']) && el.value){
+      el.value = (el.value||'').toUpperCase().slice(0,2);
+    }
+  }, true);
+})();
+</script>
+
+
+<script>
+// =========================
+// Field Length Overrides (clean defaults)
+// - Name: 40 chars (average)
+// - City: 30 chars
+// - Address: 60 chars
+// - Email: 60 chars
+// State/Province: 2, Zip/Postal: 10 (already)
+// =========================
+(function(){
+  function setMax(el, n){
+    if (!el) return;
+    el.setAttribute('maxlength', String(n));
+  }
+  function keyOf(el){
+    const id = (el.id||'').toLowerCase();
+    const name = (el.getAttribute('name')||'').toLowerCase();
+    const ph = (el.getAttribute('placeholder')||'').toLowerCase();
+    const cls = (el.className||'').toLowerCase();
+    return (id+' '+name+' '+ph+' '+cls).trim();
+  }
+  function hasAny(h, arr){ return arr.some(s => h.includes(s)); }
+
+  function apply(el){
+    if (!el || el.nodeType !== 1) return;
+    const tag = el.tagName.toLowerCase();
+    if (tag !== 'input' && tag !== 'textarea' && tag !== 'select') return;
+    const type = (el.getAttribute('type')||'').toLowerCase();
+    const key = keyOf(el);
+
+    // add sizing classes for width control
+    if (el.classList && el.classList.contains('compact-field')) {
+      if (hasAny(key, ['first','last','name','company','client']) && tag === 'input') el.classList.add('compact-name');
+      if (hasAny(key, ['city']) && tag === 'input') el.classList.add('compact-city');
+    }
+
+    // don't override phone
+    if (type === 'tel' || key.includes('phone')) return;
+
+    if (tag === 'input' && hasAny(key, ['first','last','name','company','client'])) setMax(el, 40);
+    if (tag === 'input' && hasAny(key, ['city'])) setMax(el, 30);
+    if (tag === 'input' && hasAny(key, ['address','street','suite'])) setMax(el, 60);
+    if (tag === 'input' && (type === 'email' || key.includes('email'))) setMax(el, 60);
+
+    // Keep state/zip strict
+    if (tag === 'input' && hasAny(key, ['state','province'])) setMax(el, 2);
+    if (tag === 'input' && hasAny(key, ['zip','postal'])) setMax(el, 10);
+  }
+
+  function scan(){
+    document.querySelectorAll('input,select,textarea').forEach(apply);
+  }
+  document.addEventListener('DOMContentLoaded', scan);
+
+  const mo = new MutationObserver((muts) => {
+    for (const m of muts){
+      (m.addedNodes||[]).forEach(node => {
+        if (node.nodeType !== 1) return;
+        if (node.matches && node.matches('input,select,textarea')) apply(node);
+        if (node.querySelectorAll) node.querySelectorAll('input,select,textarea').forEach(apply);
+      });
+    }
+  });
+  mo.observe(document.documentElement, {childList:true, subtree:true});
+})();
+</script>
+
+
+<script>
+// =========================
+// Ultra-Compact Classing (non-breaking)
+// Adds compact-address class to address-like inputs so they can be slightly wider
+// while everything else stays tight.
+// =========================
+(function(){
+  function keyOf(el){
+    const id = (el.id||'').toLowerCase();
+    const name = (el.getAttribute('name')||'').toLowerCase();
+    const ph = (el.getAttribute('placeholder')||'').toLowerCase();
+    return (id+' '+name+' '+ph).trim();
+  }
+  function hasAny(h, arr){ return arr.some(s => h.includes(s)); }
+
+  function apply(el){
+    if (!el || el.nodeType !== 1) return;
+    const tag = el.tagName.toLowerCase();
+    if (tag !== 'input' && tag !== 'textarea') return;
+    if (!el.classList || !el.classList.contains('compact-field')) return;
+
+    const key = keyOf(el);
+    if (hasAny(key, ['address','street','suite','pickup','drop','location'])) {
+      el.classList.add('compact-address');
+    }
+  }
+
+  function scan(){ document.querySelectorAll('input,textarea').forEach(apply); }
+  document.addEventListener('DOMContentLoaded', scan);
+
+  const mo = new MutationObserver((muts)=>{
+    for (const m of muts){
+      (m.addedNodes||[]).forEach(node=>{
+        if (node.nodeType !== 1) return;
+        if (node.matches && node.matches('input,textarea')) apply(node);
+        if (node.querySelectorAll) node.querySelectorAll('input,textarea').forEach(apply);
+      });
+    }
+  });
+  mo.observe(document.documentElement, {childList:true, subtree:true});
+})();
+</script>
+</body>
+</html>
